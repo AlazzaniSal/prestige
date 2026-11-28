@@ -1,0 +1,43 @@
+/* =========================================================================
+   Wajaha — design tokens
+   Art direction: quiet editorial luxury for fashion stores. Ivory canvas,
+   ink typography, hairline borders, near-square corners, product imagery
+   first. The merchant's own colour (--color-primary) stays the action
+   colour; these tokens carry everything around it.
+
+   Text tokens are chosen for WCAG AA on the canvas (Salla's review asks for
+   a Lighthouse accessibility score of 90+).
+   ========================================================================= */
+
+:root {
+  /* Surfaces */
+  --wj-canvas: #fbf9f6; /* page background (ivory) */
+  --wj-surface: #ffffff; /* cards, drawers, sticky bars */
+  --wj-soft: #f3eee7; /* image placeholders, quiet panels */
+  --wj-line: #e7e1d7; /* hairline borders */
+
+  /* Text */
+  --wj-ink: #171513; /* headings, prices, body — 17:1 on canvas */
+  --wj-ink-soft: #3f3a35; /* secondary copy — 10:1 */
+  --wj-muted: #6b655e; /* captions, meta — 5.4:1 */
+
+  /* Accents (decorative only, never small text) */
+  --wj-accent: #a8865b; /* sand gold: rules, active marks */
+  --wj-sale: #9b2c2c; /* sale price & badges — 7:1 */
+
+  /* Shape & motion */
+  --wj-radius: 2px;
+  --wj-radius-lg: 6px;
+  --wj-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --wj-tracking-caps: 0.08em; /* letter-spacing for Latin uppercase labels */
+
+  /* Twilight web components read this for their own corners. */
+  --s-radius: var(--wj-radius);
+
+  /* Base tokens inherited from the starter, re-pointed at Wajaha's. */
+  --main-text-color: var(--wj-ink);
+  --main-text-color-dark: var(--wj-ink);
+  --color-text: var(--wj-muted);
+  --color-grey: var(--wj-soft);
+  --color-light-grey: var(--wj-line);
+}

@@ -1,0 +1,136 @@
+/* =========================================================================
+   Wajaha — identity layer
+   Imported after every starter component (app.scss, critical.scss,
+   critical-product.scss) so it wins by order, not by !important. Wajaha's
+   look lives here rather than in edits scattered through the starter's files,
+   which keeps engine and starter updates easy to merge (see FORKS.md).
+   Tokens: 01-settings/wajaha.scss.
+   ========================================================================= */
+
+/* --- canvas ------------------------------------------------------------ */
+body {
+  color: var(--wj-ink);
+  background-color: var(--wj-canvas);
+}
+
+/* `body` prefix: app.css sets `.app-inner { bg-white }` after app.scss. */
+body .app-inner {
+  background-color: var(--wj-canvas);
+}
+
+::selection {
+  background-color: var(--wj-ink);
+  color: var(--wj-canvas);
+}
+
+/* --- header ------------------------------------------------------------ */
+/* Ivory bar with a hairline; when pinned it stays flat (no drop shadow) and
+   lets the page show through slightly. */
+.site-header__safe-area,
+.site-header__topnav {
+  background-color: var(--wj-canvas);
+}
+
+.site-header__topnav {
+  border-bottom-color: var(--wj-line);
+  color: var(--wj-muted);
+}
+
+.site-header__bar {
+  background-color: var(--wj-canvas);
+  border-bottom-color: var(--wj-line);
+
+  &.is-scrolled {
+    background-color: color-mix(in srgb, var(--wj-canvas) 92%, transparent);
+    border-bottom-color: var(--wj-line);
+    box-shadow: none;
+    backdrop-filter: saturate(1.4) blur(12px);
+  }
+}
+
+/* --- home block headings ----------------------------------------------- */
+.s-block__title {
+  h2 {
+    font-size: clamp(1.25rem, 1.05rem + 0.8vw, 1.75rem);
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--wj-ink);
+  }
+
+  p {
+    color: var(--wj-muted);
+    opacity: 1;
+  }
+}
+
+/* "View all": an underlined text link with a sand rule, not a bold label. */
+.s-block__display-all {
+  color: var(--wj-ink);
+  font-weight: 500;
+  opacity: 1;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: var(--wj-accent);
+  text-underline-offset: 6px;
+  transition: text-underline-offset 0.25s var(--wj-ease);
+
+  &:hover {
+    text-underline-offset: 3px;
+  }
+}
+
+/* --- buttons ----------------------------------------------------------- */
+.btn {
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+/* --- product card ------------------------------------------------------ */
+/* Fashion cards: no box around the card, the photo carries it. A soft sand
+   backdrop shows while images load and behind transparent packshots. */
+.s-product-card-entry {
+  background-color: transparent;
+  box-shadow: none;
+}
+
+.s-product-card-image {
+  background-color: var(--wj-soft);
+  border-radius: var(--wj-radius);
+  overflow: hidden;
+
+  img {
+    transition: transform 0.8s var(--wj-ease);
+  }
+}
+
+@media (hover: hover) {
+  .s-product-card-entry:hover .s-product-card-image img {
+    transform: scale(1.04);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .s-product-card-image img {
+    transition: none;
+  }
+
+  .s-product-card-entry:hover .s-product-card-image img {
+    transform: none;
+  }
+}
+
+.s-product-card-content-title {
+  color: var(--wj-ink);
+  font-weight: 500;
+}
+
+.s-product-card-sale-price {
+  color: var(--wj-sale);
+}
+
+.s-product-card-promotion-title {
+  border-radius: var(--wj-radius);
+  background-color: var(--wj-ink);
+  color: var(--wj-canvas);
+  font-weight: 500;
+}
