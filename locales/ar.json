@@ -111,5 +111,21 @@
   "blocks.quick_view.open": "عرض سريع",
   "blocks.quick_view.close": "إغلاق",
   "blocks.quick_view.details": "عرض كل تفاصيل المنتج",
-  "blocks.quick_view.photo": "صورة"
+  "blocks.quick_view.photo": "صورة",
+  "blocks.side_cart.title": "سلة التسوق",
+  "blocks.side_cart.error": "تعذّر تحميل السلة",
+  "blocks.side_cart.empty": "سلتك فاضية",
+  "blocks.side_cart.start": "ابدأ التسوق",
+  "blocks.side_cart.free_reached": "طلبك مؤهل للشحن المجاني",
+  "blocks.side_cart.free_left_before": "باقي لك",
+  "blocks.side_cart.free_left_after": "وتحصل على شحن مجاني",
+  "blocks.side_cart.free_progress": "التقدم نحو الشحن المجاني",
+  "blocks.side_cart.quantity": "الكمية",
+  "blocks.side_cart.decrease": "إنقاص الكمية",
+  "blocks.side_cart.increase": "زيادة الكمية",
+  "blocks.side_cart.remove": "حذف",
+  "blocks.side_cart.subtotal": "المجموع",
+  "blocks.side_cart.note": "الشحن والضريبة تُحسب عند إتمام الطلب",
+  "blocks.side_cart.checkout": "إتمام الطلب",
+  "blocks.side_cart.view_cart": "عرض السلة"
 }

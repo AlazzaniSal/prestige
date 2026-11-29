@@ -111,5 +111,21 @@
   "blocks.quick_view.open": "Quick view",
   "blocks.quick_view.close": "Close",
   "blocks.quick_view.details": "View full details",
-  "blocks.quick_view.photo": "Photo"
+  "blocks.quick_view.photo": "Photo",
+  "blocks.side_cart.title": "Your bag",
+  "blocks.side_cart.error": "We couldn't load your bag",
+  "blocks.side_cart.empty": "Your bag is empty",
+  "blocks.side_cart.start": "Start shopping",
+  "blocks.side_cart.free_reached": "Your order ships free",
+  "blocks.side_cart.free_left_before": "Only",
+  "blocks.side_cart.free_left_after": "away from free shipping",
+  "blocks.side_cart.free_progress": "Progress to free shipping",
+  "blocks.side_cart.quantity": "Qty",
+  "blocks.side_cart.decrease": "One less",
+  "blocks.side_cart.increase": "One more",
+  "blocks.side_cart.remove": "Remove",
+  "blocks.side_cart.subtotal": "Subtotal",
+  "blocks.side_cart.note": "Shipping and taxes are calculated at checkout",
+  "blocks.side_cart.checkout": "Checkout",
+  "blocks.side_cart.view_cart": "View bag"
 }

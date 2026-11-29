@@ -14,6 +14,7 @@ import { HeartIcon, MapPinIcon, SearchIcon, ShoppingBagIcon } from '../icons';
 import { useAppSafeAreaTop } from '../../hooks/useAppSafeAreaTop';
 import { useNavHasContent } from '../../hooks/useNavHasContent';
 import { HOME_ROUTE_ID, PRODUCT_ROUTE_ID } from '../../lib/routeIds';
+import { openSideCart, sideCartEnabled } from '../../lib/sideCart';
 import { HeaderMainMenu } from './HeaderMainMenu';
 import { HeaderNav } from './HeaderNav';
 import { HeaderTopnav } from './HeaderTopnav';
@@ -306,9 +307,25 @@ export function Header({ navOpen: navOpenProp, onNavOpenChange }: HeaderProps = 
                 <ScopeButton label={store.scope.name || t('blocks.header.branches', 'Branches')} />
               )}
               <WishlistLink label={t('blocks.header.wishlist', 'Wishlist')} />
-              <SallaCartSummary className="header-action">
-                <ShoppingBagIcon slot="icon" aria-hidden="true" />
-              </SallaCartSummary>
+              {/* With the side cart on, the bag opens it; a modified click (new tab) still
+                  follows the bag's own link to the cart page. */}
+              <div
+                className="site-header__cart"
+                onClickCapture={
+                  sideCartEnabled(theme?.settings as Record<string, unknown> | undefined)
+                    ? (event) => {
+                        if (event.metaKey || event.ctrlKey || event.shiftKey || event.button !== 0) return;
+                        event.preventDefault();
+                        event.stopPropagation();
+                        openSideCart();
+                      }
+                    : undefined
+                }
+              >
+                <SallaCartSummary className="header-action">
+                  <ShoppingBagIcon slot="icon" aria-hidden="true" />
+                </SallaCartSummary>
+              </div>
             </div>
           </div>
 

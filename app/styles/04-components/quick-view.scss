@@ -235,6 +235,7 @@
 
 /* The bottom nav sits above every dialog; with a quick view open it would cover the
    dialog's end, so it steps aside until the dialog closes. */
-body:has(.wj-quickview) .mobile-bottom-bar {
+body:has(.wj-quickview) .mobile-bottom-bar,
+body:has(.wj-quickview) .mobile-bottom-bar-scrim {
   visibility: hidden;
 }

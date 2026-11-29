@@ -414,6 +414,17 @@
     },
     {
       "type": "boolean",
+      "icon": "sicon-shopping-bag",
+      "label": "سلة جانبية",
+      "description": "تنفتح من جانب الصفحة بعد إضافة منتج وعند الضغط على أيقونة السلة: المنتجات، وشريط الشحن المجاني، والمجموع، وزر إتمام الطلب. عند تشغيلها لا يظهر إشعار الإضافة للسلة.",
+      "id": "cart_drawer",
+      "format": "switch",
+      "required": false,
+      "value": true,
+      "selected": true
+    },
+    {
+      "type": "boolean",
       "icon": "sicon-toggle-off",
       "label": "تفعيل إشعار الإضافة للسلة المحسن",
       "description": null,

@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { Modal } from '@salla.sa/twilight-theme-engine/modal';
 import { Image } from '@salla.sa/twilight-theme-engine/common';
@@ -32,6 +32,16 @@ export default function QuickView({ preview, open, onClose }: QuickViewProps) {
     productApi.queries.detail(String(preview.id))
   );
   const ready = !!data && !isPlaceholderData;
+
+  // Added: the dialog steps aside for the side cart (or the toast) that confirms it.
+  useEffect(() => {
+    if (!open) return;
+    const event = window.salla?.event;
+    if (!event?.on) return;
+    const onAdded = () => onClose();
+    event.on('cart::item.added', onAdded);
+    return () => event.off?.('cart::item.added', onAdded);
+  }, [open, onClose]);
 
   return (
     <Modal isOpen={open} onClose={onClose} size="xl" className="wj-quickview">

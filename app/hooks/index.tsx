@@ -1,16 +1,19 @@
 import { hookRegistry, HookName, type HookContext } from '@salla.sa/twilight-theme-engine/hooks';
 import type { Product } from '@salla.sa/twilight-theme-engine/types';
-import { AddProductToast } from '../components/cart';
+import { AddProductToast, SideCart } from '../components/cart';
+import { sideCartEnabled } from '../lib/sideCart';
 import { DigitalFilesSettings } from '../components/product';
 
 export function registerThemeHooks() {
-  // Register AddProductToast at body:end hook slot. Default on (twilight.json
-  // ships the setting `"value": true`); only an explicit `false` turns it off.
+  // After an add to cart: Wajaha's side cart (`cart_drawer`, on by default), or,
+  // with it off, the starter's toast (`enable_add_product_toast`, on unless false).
+  // Never both: each would answer the same add.
   hookRegistry.register(
     HookName.BODY_END,
     (context: HookContext) => {
-      const { twilight } = context;
-      if (twilight?.theme?.settings?.enable_add_product_toast === false) return null;
+      const settings = context.twilight?.theme?.settings as Record<string, unknown> | undefined;
+      if (sideCartEnabled(settings)) return <SideCart />;
+      if (settings?.enable_add_product_toast === false) return null;
       return <AddProductToast />;
     },
     50

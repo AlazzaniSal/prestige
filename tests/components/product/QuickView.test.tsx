@@ -128,6 +128,25 @@ describe('QuickView', () => {
   });
 });
 
+describe('QuickView after an add', () => {
+  it('closes once the product is added, for the side cart or the toast to confirm it', () => {
+    const listeners = new Map<string, () => void>();
+    (window as unknown as { salla: unknown }).salla = {
+      event: {
+        on: (name: string, fn: () => void) => listeners.set(name, fn),
+        off: (name: string) => listeners.delete(name),
+      },
+    };
+    const onClose = vi.fn();
+    const { unmount } = renderQuickView(onClose);
+    listeners.get('cart::item.added')?.();
+    expect(onClose).toHaveBeenCalled();
+    unmount();
+    expect(listeners.has('cart::item.added')).toBe(false);
+    delete (window as unknown as { salla?: unknown }).salla;
+  });
+});
+
 describe('galleryPhotos', () => {
   it('keeps the photos, main first, and drops videos and 3D models', () => {
     expect(

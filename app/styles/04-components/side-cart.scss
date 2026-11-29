@@ -1,0 +1,344 @@
+/* =========================================================================
+   Wajaha side cart — markup in app/components/cart/SideCart.tsx. The engine's
+   Drawer draws the panel (`.wj-side-cart`), its backdrop and its header,
+   body and footer; this is Wajaha's look inside it.
+   ========================================================================= */
+
+.wj-side-cart {
+  display: flex;
+  flex-direction: column;
+  max-width: 100vw;
+  background-color: var(--wj-canvas);
+  color: var(--wj-ink);
+}
+
+.wj-side-cart__head {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  border-bottom: 1px solid var(--wj-line);
+}
+
+.wj-side-cart__title {
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+.wj-side-cart__count {
+  display: inline-grid;
+  margin-inline-start: 0.5rem;
+  place-items: center;
+  min-width: 1.5rem;
+  height: 1.5rem;
+  padding: 0 0.375rem;
+  border-radius: 9999px;
+  background-color: var(--wj-ink);
+  color: var(--wj-canvas);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.wj-side-cart__body {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.wj-side-cart__message {
+  margin: 0;
+  color: var(--wj-muted);
+}
+
+.wj-side-cart__empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  padding-block: 3rem;
+  text-align: center;
+}
+
+.wj-side-cart__link {
+  color: var(--wj-ink);
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-align: center;
+  text-decoration: underline;
+  text-decoration-color: var(--wj-accent);
+  text-underline-offset: 6px;
+}
+
+.wj-side-cart__loading {
+  display: grid;
+  gap: 1rem;
+
+  span {
+    height: 6rem;
+    border-radius: var(--wj-radius);
+    background-color: var(--wj-soft);
+    animation: wj-card-pulse 1.4s ease-in-out infinite;
+  }
+}
+
+/* --- free shipping ------------------------------------------------------------ */
+.wj-free-shipping {
+  margin-bottom: 1.25rem;
+  padding: 0.875rem 1rem;
+  border-radius: var(--wj-radius);
+  background-color: var(--wj-soft);
+
+  p {
+    margin: 0 0 0.625rem;
+    color: var(--wj-ink-soft);
+    font-size: 0.875rem;
+  }
+
+  b {
+    color: var(--wj-ink);
+  }
+
+  &.is-reached p {
+    color: var(--wj-ink);
+    font-weight: 600;
+  }
+}
+
+.wj-free-shipping__track {
+  height: 0.375rem;
+  overflow: hidden;
+  border-radius: 9999px;
+  background-color: var(--wj-line);
+
+  span {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background-color: var(--wj-ink);
+    transition: width 0.6s var(--wj-ease);
+  }
+
+  .is-reached & span {
+    background-color: var(--wj-accent);
+  }
+}
+
+/* --- lines -------------------------------------------------------------------- */
+.wj-side-cart__items {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.wj-side-cart__line {
+  display: grid;
+  grid-template-columns: 5rem minmax(0, 1fr);
+  gap: 1rem;
+  padding-block: 1rem;
+  border-bottom: 1px solid var(--wj-line);
+  transition: opacity 0.2s ease;
+
+  &:first-child {
+    padding-top: 0;
+  }
+
+  &.is-busy {
+    opacity: 0.55;
+  }
+}
+
+.wj-side-cart__photo {
+  display: block;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  border-radius: var(--wj-radius);
+  background-color: var(--wj-soft);
+
+  img {
+    width: 100%;
+    height: 100%;
+  }
+}
+
+.wj-side-cart__info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  min-width: 0;
+}
+
+.wj-side-cart__name {
+  color: var(--wj-ink);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  line-height: 1.45;
+
+  &:hover {
+    text-decoration: underline;
+    text-decoration-color: var(--wj-accent);
+    text-underline-offset: 4px;
+  }
+}
+
+.wj-side-cart__options {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--wj-muted);
+  font-size: 0.8125rem;
+}
+
+.wj-side-cart__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 0.25rem;
+}
+
+.wj-side-cart__qty {
+  color: var(--wj-muted);
+  font-size: 0.8125rem;
+}
+
+.wj-side-cart__total {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.wj-side-cart__remove {
+  align-self: flex-start;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--wj-muted);
+  font-size: 0.8125rem;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer;
+
+  &:hover {
+    color: var(--wj-sale);
+  }
+
+  &:disabled {
+    cursor: default;
+  }
+}
+
+/* Quantity: a quiet pill of − n +, in that order in both languages, like
+   Salla's own quantity field. */
+.wj-stepper {
+  direction: ltr;
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--wj-line);
+  border-radius: 9999px;
+
+  button {
+    display: grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    padding: 0;
+    border: 0;
+    border-radius: 9999px;
+    background: none;
+    color: var(--wj-ink);
+    font-size: 1rem;
+    cursor: pointer;
+
+    &:hover:not(:disabled) {
+      background-color: var(--wj-soft);
+    }
+
+    &:disabled {
+      color: var(--wj-line);
+      cursor: default;
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--wj-ink);
+      outline-offset: 1px;
+    }
+  }
+
+  span {
+    min-width: 1.75rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* --- footer ----------------------------------------------------------------------- */
+.wj-side-cart__foot {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding-bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
+  border-top: 1px solid var(--wj-line);
+  background-color: var(--wj-canvas);
+}
+
+.wj-side-cart__subtotal {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  font-size: 1rem;
+
+  b {
+    font-size: 1.125rem;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.wj-side-cart__note {
+  margin: 0;
+  color: var(--wj-muted);
+  font-size: 0.8125rem;
+}
+
+.wj-side-cart__checkout {
+  width: 100%;
+  height: 3rem;
+  border: 0;
+  border-radius: var(--wj-radius);
+  background-color: var(--color-primary);
+  color: var(--color-primary-reverse, #fff);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+
+  &:hover {
+    opacity: 0.92;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--wj-ink);
+    outline-offset: 2px;
+  }
+}
+
+/* The bag's count stays over the bag while the drawer opens from it. */
+.site-header__cart {
+  display: contents;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wj-free-shipping__track span,
+  .wj-side-cart__line {
+    transition: none;
+  }
+
+  .wj-side-cart__loading span {
+    animation: none;
+  }
+}
+
+/* The bottom nav would cover the checkout button; it steps aside while the bag is open. */
+body:has(.wj-side-cart) .mobile-bottom-bar,
+body:has(.wj-side-cart) .mobile-bottom-bar-scrim {
+  visibility: hidden;
+}

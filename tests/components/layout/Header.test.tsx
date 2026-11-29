@@ -321,6 +321,36 @@ describe('Header', () => {
     );
   });
 
+  it('opens the side cart from the bag instead of leaving the page', () => {
+    const opened = vi.fn();
+    document.addEventListener('wajaha:side-cart:open', opened);
+    const { container } = render(<Header />);
+    const bag = container.querySelector('salla-cart-summary')!;
+    const click = new MouseEvent('click', { bubbles: true, cancelable: true, button: 0 });
+    bag.dispatchEvent(click);
+    document.removeEventListener('wajaha:side-cart:open', opened);
+    expect(opened).toHaveBeenCalledTimes(1);
+    expect(click.defaultPrevented).toBe(true);
+  });
+
+  it("leaves the bag's link alone for a new-tab click, or with the side cart off", () => {
+    const opened = vi.fn();
+    document.addEventListener('wajaha:side-cart:open', opened);
+    const { container, unmount } = render(<Header />);
+    const newTab = new MouseEvent('click', { bubbles: true, cancelable: true, ctrlKey: true });
+    container.querySelector('salla-cart-summary')!.dispatchEvent(newTab);
+    expect(newTab.defaultPrevented).toBe(false);
+    unmount();
+
+    state.theme = { settings: { cart_drawer: false } };
+    const off = render(<Header />);
+    const plain = new MouseEvent('click', { bubbles: true, cancelable: true, button: 0 });
+    off.container.querySelector('salla-cart-summary')!.dispatchEvent(plain);
+    document.removeEventListener('wajaha:side-cart:open', opened);
+    expect(plain.defaultPrevented).toBe(false);
+    expect(opened).not.toHaveBeenCalled();
+  });
+
   it('gives the default layout its menu a row of its own, inside the pinned bar', () => {
     vi.stubGlobal(
       'IntersectionObserver',

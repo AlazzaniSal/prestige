@@ -61,6 +61,10 @@ An editorial, premium fashion theme for Salla stores, built on the Twilight Reac
 - قسم وجاهة الخاص "تخفيض لفترة محدودة": `app/components/home/FlashDiscount.tsx` و `app/lib/flashDiscount.ts`، ومعرّف في `twilight.json` باسم `home.flash-discount`
 - شكل وجاهة لأقسام رائد والمحرك في `app/styles/04-components/home-wajaha.scss` (يُحمَّل بعد `home-blocks.scss`)
 
+## السلة الجانبية
+
+`app/components/cart/SideCart.tsx` و `app/lib/sideCart.ts`، وتنسيقها في `side-cart.scss`. تُركَّب في `body:end` من `app/hooks/index.tsx` لما يكون `cart_drawer` شغّال، وأيقونة السلة في الهيدر تفتحها عبر `openSideCart()`.
+
 ## الإعدادات الافتراضية لوجاهة
 
 - تخطيط الهيدر: الافتراضي (قائمة أفقية كاملة جاهزة للقائمة الكبيرة)
