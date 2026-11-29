@@ -130,6 +130,17 @@
       "selected": true
     },
     {
+      "type": "boolean",
+      "icon": "sicon-eye",
+      "label": "زر العرض السريع في بطاقة المنتج",
+      "description": "يفتح المنتج بصوره وخياراته وزر الإضافة للسلة في نافذة فوق الصفحة، بدون مغادرتها.",
+      "id": "product_card_quick_view",
+      "format": "switch",
+      "required": false,
+      "value": true,
+      "selected": true
+    },
+    {
       "type": "static",
       "id": "static-line0",
       "format": "line"

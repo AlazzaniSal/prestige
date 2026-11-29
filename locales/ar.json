@@ -107,5 +107,9 @@
   "blocks.header.shop_now": "تسوّق الآن",
   "blocks.flash.eyebrow": "لفترة محدودة",
   "blocks.flash.ends_in": "ينتهي العرض خلال",
-  "blocks.flash.ended": "انتهى العرض"
+  "blocks.flash.ended": "انتهى العرض",
+  "blocks.quick_view.open": "عرض سريع",
+  "blocks.quick_view.close": "إغلاق",
+  "blocks.quick_view.details": "عرض كل تفاصيل المنتج",
+  "blocks.quick_view.photo": "صورة"
 }

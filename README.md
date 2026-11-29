@@ -36,7 +36,8 @@ An editorial, premium fashion theme for Salla stores, built on the Twilight Reac
 - الصورة بنسبة إعداد التاجر (3:4 افتراضياً)، وشارات الخصم ونفاد الكمية وعنوان العرض عليها
 - بالماوس: زر السلة والمفضلة يطلعون عند المرور، والصورة الثانية تظهر. الصورة الثانية مو موجودة في بيانات القوائم، فتنجلب من تفاصيل المنتج عند أول مرور فقط
 - في الجوال: زر السلة تحت السعر، والمفضلة ظاهرة دائماً
-- إعدادات التاجر: `product_card_hover_image` و `product_card_show_brand`
+- إعدادات التاجر: `product_card_hover_image` و `product_card_show_brand` و `product_card_quick_view`
+- العرض السريع: `app/components/product/QuickView.tsx`، يستخدم نموذج صفحة المنتج نفسه (`AddToCartForm`)، وتنسيقه في `quick-view.scss`
 - تحافظ على `#product-card-<id>` و `.s-product-card-entry` و `.s-product-card-wishlist-btn[data-id]` لأن تطبيقات سلة تعتمد عليها
 
 ## الهيدر

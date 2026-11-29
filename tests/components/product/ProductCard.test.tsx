@@ -9,6 +9,20 @@ const state = vi.hoisted(() => ({
   wishlist: [] as number[],
   settings: {} as Record<string, unknown>,
   details: vi.fn(),
+  routeIds: [] as string[],
+}));
+
+vi.mock('@tanstack/react-router', () => ({
+  useRouterState: ({ select }: { select: (s: { matches: { routeId: string }[] }) => unknown }) =>
+    select({ matches: state.routeIds.map((routeId) => ({ routeId })) }),
+}));
+
+vi.mock('../../../app/components/product/QuickView', () => ({
+  default: ({ open, preview }: { open: boolean; preview: { name: string } }) => (
+    <div data-testid="quick-view" data-open={String(open)}>
+      {preview.name}
+    </div>
+  ),
 }));
 
 vi.mock('@salla.sa/twilight-components-react/add-product-button', () => ({
@@ -107,6 +121,7 @@ beforeEach(() => {
   state.wishlist = [];
   state.settings = {};
   state.details.mockReset();
+  state.routeIds = [];
 });
 
 afterEach(() => {
@@ -223,6 +238,37 @@ describe('ProductCard (Wajaha)', () => {
     const { container } = renderCard({ layout: 'special', withShadow: true }, { quantity: 3 });
     expect(container.querySelector('.wj-card__stock')?.textContent).toBe('Only 3 left');
     expect(container.querySelector('article')?.classList.contains('wj-card--raised')).toBe(true);
+  });
+
+  describe('quick view', () => {
+    it('opens the product in a dialog from the button on the photo', async () => {
+      const { container, getByLabelText, findByTestId, queryByTestId } = renderCard();
+      // Nothing of the dialog is mounted (or loaded) until it is asked for.
+      expect(queryByTestId('quick-view')).toBeNull();
+
+      const button = getByLabelText('Quick view: Linen shirt dress');
+      expect(button.closest('.wj-card__media')).toBe(container.querySelector('.wj-card__media'));
+      expect(button.getAttribute('aria-haspopup')).toBe('dialog');
+
+      fireEvent.click(button);
+      const dialog = await findByTestId('quick-view');
+      expect(dialog.getAttribute('data-open')).toBe('true');
+      expect(dialog.textContent).toBe('Linen shirt dress');
+    });
+
+    it('is off when the merchant turned it off', () => {
+      state.settings = { product_card_quick_view: false };
+      expect(renderCard().container.querySelector('.wj-card__quick')).toBeNull();
+    });
+
+    it('is not offered in the horizontal layout', () => {
+      expect(renderCard({ layout: 'horizontal' }).container.querySelector('.wj-card__quick')).toBeNull();
+    });
+
+    it("is not offered on the product page, whose price the dialog's options would move", () => {
+      state.routeIds = ['/{-$locale}/$slug/p{$id}'];
+      expect(renderCard().container.querySelector('.wj-card__quick')).toBeNull();
+    });
   });
 
   describe('second photo on hover', () => {

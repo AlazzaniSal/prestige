@@ -1,5 +1,7 @@
 import {
+  lazy,
   memo,
+  Suspense,
   useCallback,
   useEffect,
   useMemo,
@@ -9,6 +11,7 @@ import {
   type ReactNode,
 } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
+import { useRouterState } from '@tanstack/react-router';
 import { SallaAddProductButton } from '@salla.sa/twilight-components-react/add-product-button';
 import type { ProductCardProps } from '@salla.sa/twilight-theme-engine/product';
 import type { Product } from '@salla.sa/twilight-theme-engine/types';
@@ -23,6 +26,11 @@ import { product as productApi } from '@salla.sa/twilight-theme-engine/api/produ
 import { registerNativeBookingHook } from '../../lib/nativeBooking';
 import { withImageFallback } from '../../lib/productImage';
 import { discountPercent, secondImageUrl } from '../../lib/productCard';
+import { PRODUCT_ROUTE_ID } from '../../lib/routeIds';
+
+/** Loaded the first time a quick view opens, not with every list. */
+const loadQuickView = () => import('./QuickView');
+const QuickView = lazy(loadQuickView);
 
 /** CDN widths for the card photo. Portrait cards need more pixels than the engine's square ones. */
 const IMAGE_WIDTHS = [240, 360, 480, 720] as const;
@@ -37,6 +45,7 @@ type Settings = {
   notify_when_available_in_card?: boolean;
   product_card_hover_image?: boolean;
   product_card_show_brand?: boolean;
+  product_card_quick_view?: boolean;
 };
 
 /**
@@ -104,6 +113,14 @@ export const WajahaCard = memo(function WajahaCard({
   const fitType = (store?.settings as { product?: { fit_type?: string } } | undefined)?.product
     ?.fit_type;
   const objectFit = isPlaceholder || fitType === 'contain' ? 'contain' : 'cover';
+
+  // Not on the product page: the quick view's options would move that page's price too.
+  const onProductPage = useRouterState({
+    select: (state) => state.matches.some((match) => match.routeId === PRODUCT_ROUTE_ID),
+  });
+  const quickView = useQuickView(
+    settings.product_card_quick_view !== false && !isHorizontal && !onProductPage
+  );
 
   const hoverPhoto = useHoverPhoto(
     productId,
@@ -203,6 +220,22 @@ export const WajahaCard = memo(function WajahaCard({
             onClick={toggleWishlist}
           />
         )}
+        {quickView.enabled && (
+          <button
+            type="button"
+            className="wj-card__quick"
+            aria-label={`${t('blocks.quick_view.open', 'Quick view')}: ${product.name}`}
+            aria-haspopup="dialog"
+            onPointerEnter={quickView.preload}
+            onFocus={quickView.preload}
+            onClick={quickView.show}
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z" />
+              <circle cx="12" cy="12" r="3" />
+            </svg>
+          </button>
+        )}
       </div>
 
       <div className="wj-card__body">
@@ -257,9 +290,34 @@ export const WajahaCard = memo(function WajahaCard({
           )}
         </div>
       )}
+
+      {quickView.mounted && (
+        <Suspense fallback={null}>
+          <QuickView preview={product} open={quickView.open} onClose={quickView.hide} />
+        </Suspense>
+      )}
     </article>
   );
 });
+
+/**
+ * The card's quick view: mounted (and its code loaded) on the first open, kept
+ * mounted after so it reopens at once. Hovering or focusing the button starts
+ * loading the code early.
+ */
+function useQuickView(enabled: boolean) {
+  const [mounted, setMounted] = useState(false);
+  const [open, setOpen] = useState(false);
+  const preload = useCallback(() => {
+    void loadQuickView();
+  }, []);
+  const show = useCallback(() => {
+    setMounted(true);
+    setOpen(true);
+  }, []);
+  const hide = useCallback(() => setOpen(false), []);
+  return { enabled, mounted, open, preload, show, hide };
+}
 
 function CardPrice({
   product,
