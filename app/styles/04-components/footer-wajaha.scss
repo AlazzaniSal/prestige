@@ -1,0 +1,200 @@
+/* =========================================================================
+   Wajaha footer — loaded right after footer.scss. Markup: Footer.tsx.
+
+                         LOGO
+              description · social · trust badges
+   ───────────────────────────────────────────────────────────────
+   IMPORTANT LINKS        CONTACT US            GET OUR APPS
+   …                      …                     …
+   ───────────────────────────────────────────────────────────────
+   © copyright · Made with Salla                    payment methods
+
+   Ink by default (`footer_is_dark`), warm sand when the merchant turns it off.
+   Phones show no page footer (footer.scss): its pieces live in the account
+   sheet, styled by mobile-account-sheet.scss.
+   ========================================================================= */
+
+.store-footer {
+  background-color: var(--wj-footer-bg);
+  color: var(--wj-footer-text);
+}
+
+.store-footer--dark {
+  --wj-footer-bg: var(--wj-ink);
+  --wj-footer-text: rgb(251 249 246 / 0.74);
+  --wj-footer-strong: var(--wj-canvas);
+  --wj-footer-muted: rgb(251 249 246 / 0.55);
+  --wj-footer-line: rgb(251 249 246 / 0.12);
+}
+
+.store-footer--light {
+  --wj-footer-bg: var(--wj-soft);
+  --wj-footer-text: var(--wj-ink-soft);
+  --wj-footer-strong: var(--wj-ink);
+  --wj-footer-muted: var(--wj-muted);
+  --wj-footer-line: #ddd4c7;
+}
+
+/* The account sheet puts the pieces on white cards, whatever the setting. */
+.store-footer.store-footer--sheet {
+  --wj-footer-text: var(--wj-ink-soft);
+  --wj-footer-strong: var(--wj-ink);
+  --wj-footer-muted: var(--wj-muted);
+  --wj-footer-line: var(--wj-line);
+  color: var(--wj-footer-text);
+}
+
+.store-footer:not(.store-footer--sheet) {
+  .store-footer__inner {
+    padding-block: 3.5rem 0;
+  }
+
+  /* Brand band, centred. */
+  .store-footer__brand {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.25rem;
+    padding-bottom: 3rem;
+    text-align: center;
+  }
+
+  .store-footer__logo img {
+    height: 3rem;
+    max-width: 200px;
+  }
+
+  .store-footer__desc {
+    max-width: 34rem;
+    margin: 0;
+    font-size: 0.9375rem;
+    line-height: 1.8;
+    opacity: 1;
+  }
+
+  /* Labelled columns under a hairline; the empty wrapper (no menu, contacts or
+     apps) takes no room. */
+  .store-footer__columns {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+    gap: 2.5rem 3rem;
+    padding-block: 3rem;
+    border-top: 1px solid var(--wj-footer-line);
+
+    &:empty {
+      display: none;
+    }
+  }
+
+  .store-footer__bottom {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem 2rem;
+    padding-block: 1.5rem;
+    border-top: 1px solid var(--wj-footer-line);
+  }
+}
+
+@media (min-width: 1024px) {
+  .store-footer:not(.store-footer--sheet) .store-footer__inner {
+    padding-top: 4.5rem;
+  }
+}
+
+.store-footer__heading {
+  margin: 0 0 1.25rem;
+  color: var(--wj-footer-muted);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: var(--wj-tracking-caps);
+  text-transform: uppercase;
+}
+
+/* Footer menu rows. `:is()` outranks footer.scss's `body.footer-is-dark` rule. */
+.store-footer:is(.store-footer--dark, .store-footer--light) .store-footer__menu .s-menu-footer-item {
+  color: var(--wj-footer-text);
+  font-size: 0.9375rem;
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 4px;
+  transition:
+    color 0.2s ease,
+    text-decoration-color 0.2s ease;
+
+  &:hover {
+    color: var(--wj-footer-strong);
+    text-decoration-color: var(--wj-accent);
+    opacity: 1;
+  }
+}
+
+/* `<salla-apps-icons>` draws its own title: give it the columns' heading style. */
+.store-footer:not(.store-footer--sheet) .store-footer__apps .s-apps-icons > h3 {
+  margin: 0 0 1.25rem;
+  color: var(--wj-footer-muted);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: var(--wj-tracking-caps);
+  text-transform: uppercase;
+}
+
+.store-footer__menu--stacked .s-menu-footer-item {
+  margin-bottom: 0.875rem;
+}
+
+.store-footer__contact-list {
+  a,
+  span,
+  p {
+    color: var(--wj-footer-text);
+  }
+
+  a:hover {
+    color: var(--wj-footer-strong);
+  }
+}
+
+/* Social links: outlined circles that fill on hover. */
+.store-footer .social-link {
+  width: 2.5rem;
+  height: 2.5rem;
+  border-color: var(--wj-footer-line);
+  color: var(--wj-footer-strong);
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease;
+
+  &:hover {
+    border-color: var(--wj-footer-strong);
+    background-color: var(--wj-footer-strong);
+    color: var(--wj-footer-bg);
+    opacity: 1;
+  }
+}
+
+.store-footer .copyright-text {
+  color: var(--wj-footer-muted);
+  font-size: 0.8125rem;
+
+  a {
+    color: var(--wj-footer-strong);
+
+    &:hover {
+      color: var(--wj-footer-strong);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+  }
+}
+
+.store-footer .s-payments-list-item {
+  width: 3.25rem;
+}
+
+.store-footer__sep {
+  margin-inline: 0.5rem;
+  opacity: 0.6;
+}

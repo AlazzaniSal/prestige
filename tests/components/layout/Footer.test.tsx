@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { render, screen, waitFor } from '@testing-library/react';
+import { cleanup, render, screen, waitFor } from '@testing-library/react';
 import { renderToString } from 'react-dom/server';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { Footer } from '../../../app/components/layout/Footer';
@@ -116,6 +116,28 @@ describe('Footer', () => {
     state.footerMenu = [];
     renderFooter();
     await waitFor(() => expect(screen.queryByText('Important links')).toBeNull());
+  });
+
+  it('opens with the brand band, then the labelled columns under it', () => {
+    const { container } = renderFooter();
+    const inner = container.querySelector('.store-footer__inner')!;
+    const [band, columns] = Array.from(inner.children);
+    expect(band.classList.contains('store-footer__brand')).toBe(true);
+    expect(columns.classList.contains('store-footer__columns')).toBe(true);
+    expect(
+      Array.from(columns.querySelectorAll('.store-footer__heading'), (h) => h.textContent)
+    ).toEqual(['Important links', 'Contact us']);
+  });
+
+  it('takes its colours from footer_is_dark: ink when on, sand when off', () => {
+    state.theme = { settings: { footer_is_dark: true } };
+    const dark = renderFooter().container.querySelector('footer')!;
+    expect(dark.classList.contains('store-footer--dark')).toBe(true);
+    cleanup();
+
+    state.theme = { settings: { footer_is_dark: false } };
+    const light = renderFooter().container.querySelector('footer')!;
+    expect(light.classList.contains('store-footer--light')).toBe(true);
   });
 
   it('keeps the compact contacts row in the centered layout', () => {

@@ -149,12 +149,10 @@ function FooterLinksMenu({
   inSheet,
   className,
   heading,
-  dark,
 }: {
   inSheet: boolean;
   className: string;
   heading?: string;
-  dark: boolean;
 }) {
   const { locale } = useTranslation();
   // Loaded and empty: no column, so no heading over nothing. Shown while loading.
@@ -171,9 +169,7 @@ function FooterLinksMenu({
 
   return (
     <div className="store-footer__links">
-      <h3 className={`mb-3 text-lg font-bold lg:mb-5 ${dark ? 'text-white' : 'text-gray-900'}`}>
-        {heading}
-      </h3>
+      <h3 className="store-footer__heading">{heading}</h3>
       {links}
     </div>
   );
@@ -258,7 +254,7 @@ function FooterContacts({ className }: { className: string }) {
 /** The store's contacts (WhatsApp, mobile, phone, email, Telegram) as their own
  *  labeled column, one row per channel, as in Twig Raed's footer. Renders nothing
  *  when the store has none, or in the account sheet, which lists them itself. */
-function FooterContactsColumn({ inSheet, dark }: { inSheet: boolean; dark: boolean }) {
+function FooterContactsColumn({ inSheet }: { inSheet: boolean }) {
   const { store } = useTwilight();
   const { t } = useTranslation();
   // See FooterContacts: the web component would fill its light DOM before hydration.
@@ -269,9 +265,7 @@ function FooterContactsColumn({ inSheet, dark }: { inSheet: boolean; dark: boole
 
   return (
     <div className="store-footer__contact-list">
-      <h3 className={`mb-3 text-lg font-bold lg:mb-5 ${dark ? 'text-white' : 'text-gray-900'}`}>
-        {t('blocks.footer.social', 'Contact us')}
-      </h3>
+      <h3 className="store-footer__heading">{t('blocks.footer.social', 'Contact us')}</h3>
       {isClient && <SallaContacts contacts={contacts} hideTitle />}
     </div>
   );
@@ -290,7 +284,6 @@ function FooterCenteredBody({ inSheet, isDark }: { inSheet: boolean; isDark: boo
       <FooterLinksMenu
         inSheet={inSheet}
         className="store-footer__menu store-footer__menu--inline"
-        dark={isDark}
       />
 
       <FooterTrust dark={isDark} centered />
@@ -300,32 +293,36 @@ function FooterCenteredBody({ inSheet, isDark }: { inSheet: boolean; isDark: boo
   );
 }
 
-/** Columns layout: brand (logo / description / social / trust), the footer menu
- *  and the store's contacts as labeled columns, and the app buttons, side by side.
- *  At `lg` they share one row: the brand two shares, each other column one. */
+/**
+ * Columns layout (Wajaha): a centred brand band (logo, description, social links,
+ * trust badges), then the footer menu, the store's contacts and the app buttons as
+ * labelled columns under a hairline. In the account sheet (`inSheet`) only the band
+ * and the app buttons show; the sheet lists the links and contacts itself.
+ */
 function FooterColumnsBody({ inSheet, isDark }: { inSheet: boolean; isDark: boolean }) {
   const { t } = useTranslation();
 
   return (
-    <div className="container grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-flow-col lg:auto-cols-fr lg:gap-16">
-      <div className="store-footer__brand rtl:lg:pl-16 ltr:lg:pr-16 sm:col-span-2">
-        <FooterLogo className="mb-5" />
-        <FooterDescription className="max-w-sm leading-6 my-5" />
-        <SallaSocial className="block mb-6" />
-        <FooterTrust dark={isDark} centered={false} />
+    <>
+      <div className="container store-footer__brand">
+        <FooterLogo className="" />
+        <FooterDescription className="" />
+        <SallaSocial className="store-footer__social" />
+        <FooterTrust dark={isDark} centered />
       </div>
 
-      <FooterLinksMenu
-        inSheet={inSheet}
-        className="store-footer__menu store-footer__menu--stacked"
-        heading={t('blocks.footer.important_links', 'Important links')}
-        dark={isDark}
-      />
+      <div className="container store-footer__columns">
+        <FooterLinksMenu
+          inSheet={inSheet}
+          className="store-footer__menu store-footer__menu--stacked"
+          heading={t('blocks.footer.important_links', 'Important links')}
+        />
 
-      <FooterContactsColumn inSheet={inSheet} dark={isDark} />
+        <FooterContactsColumn inSheet={inSheet} />
 
-      <FooterApps className="" />
-    </div>
+        <FooterApps className="" />
+      </div>
+    </>
   );
 }
 
@@ -343,14 +340,15 @@ export interface FooterProps {
 /**
  * Storefront footer.
  *
- * Fork of the engine `Footer` -- same markup and data, except the columns layout:
- * the store's contacts get their own "Contact us" column (one row per channel)
- * instead of a lone phone / email row under the description, and the "Important
- * links" column hides when the footer menu is empty. Upgrade notes: `FORKS.md`.
+ * Fork of the engine `Footer` -- same data, in Wajaha's design: a centred brand band
+ * over labelled columns (the footer menu, the store's contacts one row per channel,
+ * the app buttons), then the copyright and payment methods. Colours come from
+ * `footer-wajaha.scss` (`store-footer--dark` / `--light`, from `footer_is_dark`).
+ * The "Important links" column hides when the footer menu is empty. Upgrade notes:
+ * `FORKS.md`.
  *
  * Two layouts, chosen by the `footer_layout` theme setting:
- *  - **columns** (default): logo / description / social / trust badges, the
- *    footer menu ("important links"), and app-store buttons, side by side.
+ *  - **columns** (default): the band, then the columns.
  *  - **centered**: the same pieces stacked as one centered column, with the
  *    footer menu laid out as an inline, pipe-separated row.
  *
@@ -374,17 +372,12 @@ export function Footer({ inSheet = false }: FooterProps = {}) {
     <Root
       className={`store-footer store-footer--${isCentered ? 'centered' : 'columns'}${
         inSheet ? ' store-footer--sheet' : ''
-      } relative mt-8 sm:mt-16 ${isDark ? 'bg-[#0E0F0F] text-white' : 'bg-[#F4F7F2] text-gray-600'}`}
+      } store-footer--${isDark ? 'dark' : 'light'} relative mt-8 sm:mt-16`}
       suppressHydrationWarning
     >
       {!inSheet && <HookSlot name="footer:start" />}
 
-      <div
-        aria-label="footer"
-        className={`store-footer__inner border-b py-8 lg:py-16 ${
-          isDark ? 'bg-[#1D1F1F] border-dashed border-white/10' : 'bg-transparent border-gray-200'
-        }`}
-      >
+      <div aria-label="footer" className="store-footer__inner">
         {isCentered ? (
           <FooterCenteredBody inSheet={inSheet} isDark={isDark} />
         ) : (
@@ -392,8 +385,8 @@ export function Footer({ inSheet = false }: FooterProps = {}) {
         )}
       </div>
 
-      <div className="store-footer__bottom container md:flex items-center justify-between gap-4 py-4 lg:py-7 text-center">
-        <span className={`text-sm copyright-text ${isDark ? 'text-gray-400' : 'text-gray-700'}`}>
+      <div className="store-footer__bottom container">
+        <span className="copyright-text">
           <HookSlot
             name="copyright"
             context={{ storeName: store.name }}
@@ -404,7 +397,10 @@ export function Footer({ inSheet = false }: FooterProps = {}) {
                   {store.name}
                 </Link>{' '}
                 © {year}
-                <MadeWithSalla className="ms-2" />
+                <span className="store-footer__sep" aria-hidden="true">
+                  ·
+                </span>
+                <MadeWithSalla />
               </>
             }
           />
