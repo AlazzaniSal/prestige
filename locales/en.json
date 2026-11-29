@@ -93,5 +93,13 @@
   "blocks.order_options.subtitle": "Choose from the available options.",
   "blocks.order_options.continue": "Continue",
   "blocks.order_options.total": "Total",
-  "blocks.order_options.required_message": "Please fill in the required fields"
+  "blocks.order_options.required_message": "Please fill in the required fields",
+  "blocks.product_card.sold_out": "Sold out",
+  "blocks.product_card.discount": "Discount",
+  "blocks.product_card.remaining": "Only",
+  "blocks.product_card.left": "left",
+  "blocks.product_card.wishlist": "Add to wishlist",
+  "blocks.product_card.rating": "Rating",
+  "blocks.product_card.was": "Was",
+  "blocks.product_card.from": "From"
 }

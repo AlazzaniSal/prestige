@@ -108,6 +108,28 @@
       ]
     },
     {
+      "type": "boolean",
+      "icon": "sicon-image",
+      "label": "إظهار صورة المنتج الثانية عند المرور على البطاقة",
+      "description": "على الكمبيوتر تظهر الصورة الثانية للمنتج عند تمرير المؤشر على بطاقته. تُحمَّل عند أول مرور فقط، فلا تبطئ الصفحة.",
+      "id": "product_card_hover_image",
+      "format": "switch",
+      "required": false,
+      "value": true,
+      "selected": true
+    },
+    {
+      "type": "boolean",
+      "icon": "sicon-tag",
+      "label": "إظهار اسم الماركة فوق اسم المنتج في البطاقة",
+      "description": null,
+      "id": "product_card_show_brand",
+      "format": "switch",
+      "required": false,
+      "value": true,
+      "selected": true
+    },
+    {
       "type": "static",
       "id": "static-line0",
       "format": "line"
@@ -307,8 +329,8 @@
       "id": "vertical_fixed_products",
       "format": "switch",
       "required": false,
-      "value": false,
-      "selected": false
+      "value": true,
+      "selected": true
     },
     {
       "type": "boolean",

@@ -1,0 +1,477 @@
+/* =========================================================================
+   Wajaha product card — markup in app/components/product/WajahaCard.tsx
+   Tokens: 01-settings/wajaha.scss. Loaded in app.scss and critical.scss (home).
+
+   One grid, three areas: media / body / actions. With a mouse, the actions
+   move into the media cell and rise over the photo on hover; on touch screens
+   they stay under the price. The photo's ratio follows the merchant's
+   `product_card_img_ratio`, which ThemeLayout puts on `.app-inner` as
+   `product-card-img--<ratio>`.
+   ========================================================================= */
+
+.product-card-img--portrait {
+  --wj-card-ratio: 3 / 4;
+}
+
+.product-card-img--square {
+  --wj-card-ratio: 1 / 1;
+}
+
+.product-card-img--landscape {
+  --wj-card-ratio: 4 / 3;
+}
+
+.wj-card {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto 1fr auto;
+  grid-template-areas:
+    'media'
+    'body'
+    'actions';
+  align-content: start;
+  height: 100%;
+  min-width: 0;
+  color: var(--wj-ink);
+  text-align: start;
+  background-color: transparent;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+/* --- photo -------------------------------------------------------------- */
+.wj-card__media {
+  grid-area: media;
+  position: relative;
+  aspect-ratio: var(--wj-card-ratio, 3 / 4);
+  overflow: hidden;
+  border-radius: var(--wj-radius);
+  background-color: var(--wj-soft);
+  isolation: isolate;
+}
+
+.wj-card__media-link {
+  position: absolute;
+  inset: 0;
+  display: block;
+}
+
+.wj-card__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transition:
+    transform 0.9s var(--wj-ease),
+    opacity 0.45s var(--wj-ease);
+}
+
+.wj-card__img--alt {
+  opacity: 0;
+}
+
+/* A product with no photo shows the placeholder whole, inset from the edges. */
+.wj-card[data-image-placeholder] .wj-card__img {
+  padding: 18%;
+}
+
+/* "As the photo is": the box takes the photo's own shape. */
+.product-card-img--auto .wj-card:not(.wj-card--horizontal) {
+  .wj-card__media {
+    aspect-ratio: auto;
+  }
+
+  .wj-card__media-link {
+    position: relative;
+    inset: auto;
+  }
+
+  .wj-card__img:not(.wj-card__img--alt) {
+    position: relative;
+    height: auto;
+  }
+}
+
+/* --- badges ------------------------------------------------------------- */
+.wj-card__badges {
+  position: absolute;
+  z-index: 2;
+  inset-block-start: 0.625rem;
+  inset-inline-start: 0.625rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.375rem;
+  max-width: calc(100% - 3.75rem);
+  pointer-events: none;
+}
+
+.wj-badge {
+  display: inline-flex;
+  align-items: center;
+  min-height: 1.5rem;
+  padding: 0.1875rem 0.5rem;
+  border-radius: var(--wj-radius);
+  background-color: var(--wj-canvas);
+  color: var(--wj-ink);
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: 0.02em;
+}
+
+.wj-badge--sale {
+  background-color: var(--wj-sale);
+  color: #fff;
+}
+
+.wj-badge--muted {
+  background-color: var(--wj-ink);
+  color: var(--wj-canvas);
+}
+
+/* --- wishlist ------------------------------------------------------------ */
+.wj-card__wish {
+  position: absolute;
+  z-index: 2;
+  inset-block-start: 0.5rem;
+  inset-inline-end: 0.5rem;
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0;
+  border: 0;
+  border-radius: 9999px;
+  background-color: color-mix(in srgb, var(--wj-canvas) 90%, transparent);
+  color: var(--wj-ink);
+  cursor: pointer;
+  transition:
+    opacity 0.25s var(--wj-ease),
+    transform 0.25s var(--wj-ease),
+    color 0.2s ease,
+    background-color 0.2s ease;
+
+  svg {
+    width: 1.125rem;
+    height: 1.125rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.6;
+    stroke-linejoin: round;
+  }
+
+  &:hover {
+    background-color: var(--wj-canvas);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--wj-ink);
+    outline-offset: 2px;
+  }
+
+  &.is-active {
+    color: var(--wj-sale);
+
+    svg {
+      fill: currentColor;
+    }
+  }
+}
+
+/* --- text ---------------------------------------------------------------- */
+.wj-card__body {
+  grid-area: body;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  min-width: 0;
+  padding-block-start: 0.75rem;
+}
+
+.wj-card__brand {
+  margin: 0;
+  color: var(--wj-muted);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: var(--wj-tracking-caps);
+  text-transform: uppercase;
+}
+
+/* The full name, never cut: Salla's review asks for it. */
+.wj-card__title {
+  margin: 0;
+  color: var(--wj-ink);
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+
+  a {
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-color: transparent;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 4px;
+    transition: text-decoration-color 0.2s ease;
+
+    &:hover {
+      text-decoration-color: var(--wj-accent);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--wj-ink);
+      outline-offset: 2px;
+    }
+  }
+}
+
+.wj-card__subtitle {
+  margin: 0;
+  overflow: hidden;
+  color: var(--wj-muted);
+  font-size: 0.8125rem;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.wj-card__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.25rem 0.5rem;
+  margin-block-start: auto;
+  padding-block-start: 0.25rem;
+}
+
+.wj-price {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 0.5rem;
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.wj-price__now {
+  color: var(--wj-ink);
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.wj-price__now--sale {
+  color: var(--wj-sale);
+}
+
+.wj-price__was {
+  color: var(--wj-muted);
+  font-size: 0.8125rem;
+  text-decoration-thickness: 1px;
+}
+
+.wj-price__from {
+  color: var(--wj-muted);
+  font-size: 0.75rem;
+}
+
+.wj-card__rating {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  color: var(--wj-ink-soft);
+  font-size: 0.75rem;
+
+  svg {
+    width: 0.8125rem;
+    height: 0.8125rem;
+    fill: var(--wj-accent);
+  }
+}
+
+.wj-card__stock {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0.25rem 0 0;
+  color: var(--wj-sale);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.wj-card__stock-dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 9999px;
+  background-color: currentColor;
+  animation: wj-card-pulse 1.6s ease-in-out infinite;
+}
+
+@keyframes wj-card-pulse {
+  50% {
+    opacity: 0.35;
+  }
+}
+
+/* --- add to cart ---------------------------------------------------------- */
+.wj-card__actions {
+  grid-area: actions;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
+  padding-block-start: 0.75rem;
+
+  /* The React wrapper puts a <div> around the button. Fill the width down to the
+     <button>, whichever control the web component shows (add, notify me, book). */
+  > :first-child {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  salla-add-product-button,
+  salla-product-availability,
+  salla-button,
+  .s-button-element {
+    display: block;
+    width: 100%;
+  }
+
+  .s-button-element {
+    display: inline-flex;
+    justify-content: center;
+  }
+}
+
+/* --- sold out ------------------------------------------------------------- */
+.wj-card--sold-out .wj-card__img {
+  opacity: 0.6;
+  filter: grayscale(0.35);
+}
+
+.wj-card--sold-out .wj-price__now {
+  color: var(--wj-muted);
+}
+
+/* --- with a mouse: hover reveals ----------------------------------------- */
+@media (hover: hover) and (pointer: fine) {
+  .wj-card:hover .wj-card__img {
+    transform: scale(1.03);
+  }
+
+  .wj-card:hover .wj-card__img--alt.is-ready {
+    opacity: 1;
+  }
+
+  .wj-card:not(.wj-card--horizontal) {
+    .wj-card__wish:not(.is-active) {
+      opacity: 0;
+      transform: scale(0.9);
+    }
+
+    &:hover .wj-card__wish,
+    &:focus-within .wj-card__wish {
+      opacity: 1;
+      transform: none;
+    }
+
+    .wj-card__actions {
+      grid-area: media;
+      align-self: end;
+      z-index: 3;
+      padding: 0.625rem;
+      opacity: 0;
+      transform: translateY(0.5rem);
+      transition:
+        opacity 0.3s var(--wj-ease),
+        transform 0.3s var(--wj-ease);
+      pointer-events: none;
+    }
+
+    &:hover .wj-card__actions,
+    &:focus-within .wj-card__actions {
+      opacity: 1;
+      transform: none;
+      pointer-events: auto;
+    }
+  }
+}
+
+/* --- layouts --------------------------------------------------------------- */
+/* Image beside the text: list views and the featured-products columns. */
+.wj-card--horizontal {
+  grid-template-columns: minmax(5.5rem, min(34%, 13rem)) minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+  grid-template-areas:
+    'media body'
+    'media actions';
+  column-gap: 1rem;
+  align-items: start;
+
+  .wj-card__body {
+    padding-block-start: 0;
+  }
+
+  /* No heart on the photo here, and the photo is small: give the badges its width. */
+  .wj-card__badges {
+    inset-block-start: 0.375rem;
+    inset-inline-start: 0.375rem;
+    max-width: calc(100% - 0.75rem);
+  }
+
+  .wj-badge {
+    min-height: 1.25rem;
+    padding: 0.125rem 0.375rem;
+    font-size: 0.6875rem;
+    white-space: nowrap;
+  }
+
+  .wj-card__actions {
+    align-self: end;
+    padding-block-start: 0.5rem;
+  }
+
+  .wj-card__wish {
+    position: static;
+    flex: none;
+    width: 2.5rem;
+    height: 2.5rem;
+    background-color: transparent;
+    box-shadow: inset 0 0 0 1px var(--wj-line);
+  }
+}
+
+/* A boxed card: the featured "special offer". */
+.wj-card.wj-card--raised {
+  padding: 0.75rem;
+  border-radius: var(--wj-radius-lg);
+  background-color: var(--wj-surface);
+  box-shadow: inset 0 0 0 1px var(--wj-line);
+}
+
+.wj-card--special .wj-price__now {
+  font-size: 1.0625rem;
+}
+
+@media (min-width: 768px) {
+  .wj-card__title {
+    font-size: 0.9375rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wj-card__img,
+  .wj-card__wish,
+  .wj-card__actions {
+    transition: none !important;
+  }
+
+  .wj-card:hover .wj-card__img {
+    transform: none;
+  }
+
+  .wj-card__stock-dot {
+    animation: none;
+  }
+}

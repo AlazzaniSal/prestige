@@ -85,52 +85,5 @@ body .app-inner {
   letter-spacing: 0.01em;
 }
 
-/* --- product card ------------------------------------------------------ */
-/* Fashion cards: no box around the card, the photo carries it. A soft sand
-   backdrop shows while images load and behind transparent packshots. */
-.s-product-card-entry {
-  background-color: transparent;
-  box-shadow: none;
-}
-
-.s-product-card-image {
-  background-color: var(--wj-soft);
-  border-radius: var(--wj-radius);
-  overflow: hidden;
-
-  img {
-    transition: transform 0.8s var(--wj-ease);
-  }
-}
-
-@media (hover: hover) {
-  .s-product-card-entry:hover .s-product-card-image img {
-    transform: scale(1.04);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .s-product-card-image img {
-    transition: none;
-  }
-
-  .s-product-card-entry:hover .s-product-card-image img {
-    transform: none;
-  }
-}
-
-.s-product-card-content-title {
-  color: var(--wj-ink);
-  font-weight: 500;
-}
-
-.s-product-card-sale-price {
-  color: var(--wj-sale);
-}
-
-.s-product-card-promotion-title {
-  border-radius: var(--wj-radius);
-  background-color: var(--wj-ink);
-  color: var(--wj-canvas);
-  font-weight: 500;
-}
+/* --- product card ---------------------------------------------------- */
+/* Wajaha's own card: 04-components/product-card.scss. */
