@@ -179,13 +179,16 @@
   color: var(--wj-footer-muted);
   font-size: 0.8125rem;
 
+  /* Underlined, so the links stand out from the line without relying on colour. */
   a {
     color: var(--wj-footer-strong);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 4px;
 
     &:hover {
       color: var(--wj-footer-strong);
-      text-decoration: underline;
-      text-underline-offset: 4px;
+      opacity: 1;
     }
   }
 }

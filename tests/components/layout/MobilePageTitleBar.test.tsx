@@ -37,6 +37,12 @@ describe('MobilePageTitleBar', () => {
     expect(container.querySelector('.mobile-page-title__text')?.textContent).toBe('Cart');
   });
 
+  it('is a region named by the page title, so its content sits in a landmark', () => {
+    state.routeIds = ['/{-$locale}/cart'];
+    const { getByRole } = render(<MobilePageTitleBar />);
+    expect(getByRole('region', { name: 'Cart' }).classList.contains('mobile-page-title')).toBe(true);
+  });
+
   it('renders nothing on the home page, decided from route match state (SSR-safe)', () => {
     state.routeIds = ['/{-$locale}/'];
     state.title = 'Home';

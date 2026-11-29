@@ -127,5 +127,6 @@
   "blocks.side_cart.subtotal": "المجموع",
   "blocks.side_cart.note": "الشحن والضريبة تُحسب عند إتمام الطلب",
   "blocks.side_cart.checkout": "إتمام الطلب",
-  "blocks.side_cart.view_cart": "عرض السلة"
+  "blocks.side_cart.view_cart": "عرض السلة",
+  "blocks.product_list.heading": "المنتجات"
 }

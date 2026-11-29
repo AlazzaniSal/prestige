@@ -384,6 +384,25 @@
   }
 }
 
+/* The card's button is ink on every store: Wajaha's look, and readable whatever
+   the merchant's colour (a light brand colour fails contrast with its text). The
+   product page and checkout keep the merchant's colour. Doubled classes: the
+   button's own stylesheet loads after the theme's. */
+.wj-card .wj-card__actions .s-button-element.s-button-solid {
+  border-color: var(--wj-ink);
+  background-color: var(--wj-ink);
+  color: var(--wj-canvas);
+
+  .s-button-text {
+    color: var(--wj-canvas);
+  }
+
+  &:hover:not(:disabled) {
+    border-color: var(--wj-ink-soft);
+    background-color: var(--wj-ink-soft);
+  }
+}
+
 /* --- sold out ------------------------------------------------------------- */
 .wj-card--sold-out .wj-card__img {
   opacity: 0.6;

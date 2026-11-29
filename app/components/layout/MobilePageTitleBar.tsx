@@ -70,7 +70,8 @@ export function MobilePageTitleBar() {
   if (!title) return null;
 
   return (
-    <div className="mobile-page-title">
+    // A landmark, so the page's title isn't content outside every region.
+    <div className="mobile-page-title" role="region" aria-label={title}>
       <button
         type="button"
         className="mobile-page-title__back"

@@ -100,8 +100,9 @@
 
   .s-count-down-item-label {
     margin-top: 0.25rem;
-    color: rgb(251 249 246 / 0.72);
+    color: #d6d1c9; /* 10:1 on the ink box; the component dims its labels with opacity */
     font-size: 0.6875rem;
+    opacity: 1;
   }
 }
 
@@ -288,4 +289,9 @@
   overflow: hidden;
   border-radius: var(--wj-radius);
   background-color: var(--wj-ink);
+}
+
+/* The carousels' "1–4 of 8": the starter's grey misses AA on the sand bands. */
+.scroll-carousel__count {
+  color: var(--wj-muted);
 }

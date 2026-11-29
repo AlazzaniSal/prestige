@@ -354,7 +354,10 @@ function CatalogGrid({
               </button>
             </div>
           ) : (
-            <ItemsList<Product>
+            <>
+              {/* The cards' titles are h3, under the page's h1: a level between them. */}
+              <h2 className="sr-only">{t('blocks.product_list.heading', 'Products')}</h2>
+              <ItemsList<Product>
               key={`${listKey}-${selectedSort}-${view}`}
               resetKey={`${listKey}-${selectedSort}-${view}`}
               items={products}
@@ -385,6 +388,7 @@ function CatalogGrid({
                 ))
               }
             </ItemsList>
+            </>
           )}
         </div>
 

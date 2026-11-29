@@ -87,3 +87,13 @@ body .app-inner {
 
 /* --- product card ---------------------------------------------------- */
 /* Wajaha's own card: 04-components/product-card.scss. */
+
+/* --- Salla widgets' small grey text ------------------------------------------ */
+/* Comment dates and an offer's "minimum items" line come in a light grey that
+   misses AA contrast on ivory and white; the theme's muted tone passes (5:1+). */
+.s-comments-item-timestamp,
+.s-comments-product .s-comments-item-timestamp,
+.s-offer-card .s-offer-min-items {
+  color: var(--wj-muted);
+  opacity: 1;
+}
