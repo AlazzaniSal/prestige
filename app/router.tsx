@@ -15,6 +15,7 @@ import {
   FeaturedProducts,
   featuredProductsConfig,
   FixedProducts,
+  FlashDiscount,
   LatestProducts,
   MainLinks,
   PhotosSlider,
@@ -83,6 +84,8 @@ registerHomeComponents({
   'slider-products-with-header': SliderProductsWithHeader,
   'enhanced-square-banners': EnhancedSquareBanners,
   blog: Blog,
+  // Wajaha: products on an offer that ends soon, with a countdown.
+  'flash-discount': FlashDiscount,
 });
 
 // Wrapper `<section>` classes for `featured-products` — the engine only styles
@@ -99,6 +102,11 @@ registerHomeComponentConfig({
   },
   'custom-testimonials': {
     className: 's-block s-block--custom-testimonials s-block--full-bg',
+  },
+  // A sand band edge to edge; the height is the heading row plus a row of cards.
+  'flash-discount': {
+    className: 's-block s-block--flash-discount s-block--full-bg',
+    height: 'clamp(560px, 48vw, 720px)',
   },
   // Lazy placements (blocks 4+): reserve the loaded blocks' height and show the
   // same SliderSkeleton the SSR path shows (sized in home-blocks.scss), not the

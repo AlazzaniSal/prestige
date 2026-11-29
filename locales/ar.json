@@ -104,5 +104,8 @@
   "blocks.product_card.from": "يبدأ من",
   "blocks.header.search_field": "ابحث عن منتج",
   "blocks.header.wishlist": "المفضلة",
-  "blocks.header.shop_now": "تسوّق الآن"
+  "blocks.header.shop_now": "تسوّق الآن",
+  "blocks.flash.eyebrow": "لفترة محدودة",
+  "blocks.flash.ends_in": "ينتهي العرض خلال",
+  "blocks.flash.ended": "انتهى العرض"
 }

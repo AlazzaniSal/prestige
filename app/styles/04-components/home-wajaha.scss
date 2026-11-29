@@ -1,0 +1,291 @@
+/* =========================================================================
+   Wajaha home blocks — loaded after home-blocks.scss (app, critical).
+   The theme's own blocks (FlashDiscount.tsx) and Wajaha's look for the
+   starter's and the engine's blocks.
+   ========================================================================= */
+
+/* --- flash sale (`flash-discount`, FlashDiscount.tsx) --------------------- */
+.wj-flash {
+  padding-block: 3rem;
+  background-color: var(--wj-soft);
+}
+
+@media (min-width: 1024px) {
+  .wj-flash {
+    padding-block: 4.5rem;
+  }
+}
+
+.wj-flash__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem 3rem;
+  margin-bottom: 2rem;
+}
+
+.wj-flash__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0 0 0.75rem;
+  color: var(--wj-sale);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: var(--wj-tracking-caps);
+  text-transform: uppercase;
+
+  &::before {
+    content: '';
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 9999px;
+    background-color: currentColor;
+    animation: wj-card-pulse 1.6s ease-in-out infinite;
+  }
+}
+
+.wj-flash__title {
+  margin: 0;
+  color: var(--wj-ink);
+  font-size: clamp(1.5rem, 1.1rem + 1.6vw, 2.5rem);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+.wj-flash__text {
+  max-width: 34rem;
+  margin: 0.5rem 0 0;
+  color: var(--wj-muted);
+}
+
+.wj-flash__timer {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.wj-flash__timer-label {
+  margin: 0;
+  color: var(--wj-muted);
+  font-size: 0.8125rem;
+}
+
+/* `<salla-count-down>` draws in the browser: hold its room meanwhile. */
+.wj-flash__countdown {
+  min-width: 15rem;
+  min-height: 4.5rem;
+}
+
+/* Ink boxes, ivory digits, readable unit labels. Doubled classes: the web
+   component's own stylesheet loads after the theme's. */
+.wj-flash .s-count-down-list {
+  gap: 0.5rem;
+
+  .s-count-down-item {
+    min-width: 3.75rem;
+    padding: 0.625rem 0.5rem;
+    border-radius: var(--wj-radius);
+  }
+
+  .s-count-down-item-value {
+    color: var(--wj-canvas);
+    font-size: 1.5rem;
+    font-weight: 600;
+    line-height: 1.1;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .s-count-down-item-label {
+    margin-top: 0.25rem;
+    color: rgb(251 249 246 / 0.72);
+    font-size: 0.6875rem;
+  }
+}
+
+/* The photo boxes are sand too: lift them off the band. */
+.wj-flash .wj-card__media {
+  background-color: var(--wj-surface);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wj-flash__eyebrow::before {
+    animation: none;
+  }
+}
+
+/* --- block headings in carousels ------------------------------------------ */
+/* The products, reviews and blog rows title themselves: same voice as `.s-block__title`. */
+.s-products-carousel__title,
+.s-testimonials__title,
+.s-blog__title {
+  color: var(--wj-ink);
+  font-size: clamp(1.25rem, 1.05rem + 0.8vw, 1.75rem);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.s-testimonials__desc,
+.s-blog__desc {
+  color: var(--wj-muted);
+}
+
+/* Phones swap the arrows for dots: the active one in ink, not the brand colour. */
+.carousel-dots__dot {
+  &::before {
+    background-color: var(--wj-line);
+  }
+
+  &.is-active::before {
+    background-color: var(--wj-ink);
+  }
+}
+
+/* --- store features (engine `store-features`) ----------------------------- */
+/* No boxes or coloured discs: a row of quiet line icons between hairlines. */
+.s-block--store-features > .grid {
+  gap: 0;
+  border-block: 1px solid var(--wj-line);
+}
+
+.s-block--features__item {
+  padding: 2rem 1.25rem;
+  border-radius: 0;
+  background-color: transparent;
+  box-shadow: none;
+  cursor: default;
+
+  &:hover {
+    box-shadow: none;
+  }
+
+  & + & {
+    border-top: 1px solid var(--wj-line);
+  }
+
+  .feature-icon {
+    width: auto;
+    height: auto;
+    margin-bottom: 1rem;
+    border-radius: 0;
+    background-color: transparent;
+
+    i {
+      color: var(--wj-ink);
+      font-size: 1.75rem;
+    }
+  }
+
+  h2 {
+    color: var(--wj-ink);
+    font-size: 0.9375rem;
+    font-weight: 600;
+  }
+
+  p {
+    color: var(--wj-muted);
+    font-size: 0.8125rem;
+  }
+}
+
+/* Phones: the first spans the row, the next two share one, split by a rule. */
+@media (max-width: 767px) {
+  .s-block--features__item:nth-child(odd):not(:first-child) {
+    border-inline-start: 1px solid var(--wj-line);
+  }
+}
+
+@media (min-width: 768px) {
+  .s-block--features__item + .s-block--features__item {
+    border-top: 0;
+    border-inline-start: 1px solid var(--wj-line);
+  }
+}
+
+/* --- customer reviews (`custom-testimonials`) ------------------------------- */
+.s-block--custom-testimonials {
+  background-color: var(--wj-canvas);
+}
+
+.testimonial-card {
+  gap: 1.25rem;
+  border-color: var(--wj-line);
+  border-radius: var(--wj-radius);
+  background-color: var(--wj-surface);
+
+  &__quote {
+    color: var(--wj-accent);
+  }
+
+  &__stars svg {
+    color: var(--wj-line);
+
+    &.is-on {
+      color: var(--wj-accent);
+    }
+  }
+
+  &__text {
+    color: var(--wj-ink-soft);
+    line-height: 1.85;
+  }
+
+  &__name {
+    color: var(--wj-ink);
+    font-weight: 600;
+  }
+
+  &__avatar {
+    background-color: var(--wj-soft);
+
+    &.is-initial {
+      color: var(--wj-ink);
+    }
+  }
+}
+
+/* --- blog (`blog`) ----------------------------------------------------------- */
+/* Editorial: no card box, the photo and the headline carry it. */
+.s-blog-card {
+  padding: 0;
+  border-radius: 0;
+  background-color: transparent;
+  box-shadow: none;
+
+  &__image {
+    border-radius: var(--wj-radius);
+    background-color: var(--wj-soft);
+    aspect-ratio: 3 / 2;
+  }
+
+  &__meta {
+    color: var(--wj-muted);
+    font-size: 0.8125rem;
+  }
+
+  &__title {
+    color: var(--wj-ink);
+    font-weight: 600;
+
+    a:hover {
+      color: var(--wj-ink);
+      text-decoration: underline;
+      text-decoration-color: var(--wj-accent);
+      text-underline-offset: 4px;
+    }
+  }
+
+  &__excerpt {
+    color: var(--wj-muted);
+  }
+}
+
+/* --- YouTube (engine `youtube`) ---------------------------------------------- */
+/* An ink frame while the poster loads, with the theme's corners. */
+.s-block--youtube .videoWrapper {
+  overflow: hidden;
+  border-radius: var(--wj-radius);
+  background-color: var(--wj-ink);
+}

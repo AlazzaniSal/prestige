@@ -55,6 +55,11 @@ An editorial, premium fashion theme for Salla stores, built on the Twilight Reac
 - الألوان من `footer_is_dark`: حبر داكن (افتراضي) أو رملي فاتح
 - في الجوال ما يظهر فوتر الصفحة، وعناصره داخل نافذة "حسابي" من الشريط السفلي
 
+## أقسام الصفحة الرئيسية
+
+- قسم وجاهة الخاص "تخفيض لفترة محدودة": `app/components/home/FlashDiscount.tsx` و `app/lib/flashDiscount.ts`، ومعرّف في `twilight.json` باسم `home.flash-discount`
+- شكل وجاهة لأقسام رائد والمحرك في `app/styles/04-components/home-wajaha.scss` (يُحمَّل بعد `home-blocks.scss`)
+
 ## الإعدادات الافتراضية لوجاهة
 
 - تخطيط الهيدر: الافتراضي (قائمة أفقية كاملة جاهزة للقائمة الكبيرة)

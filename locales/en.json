@@ -104,5 +104,8 @@
   "blocks.product_card.from": "From",
   "blocks.header.search_field": "Search products",
   "blocks.header.wishlist": "Wishlist",
-  "blocks.header.shop_now": "Shop now"
+  "blocks.header.shop_now": "Shop now",
+  "blocks.flash.eyebrow": "Limited time",
+  "blocks.flash.ends_in": "Offer ends in",
+  "blocks.flash.ended": "This offer has ended"
 }

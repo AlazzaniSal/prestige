@@ -1725,6 +1725,85 @@
       ]
     },
     {
+      "key": "814e2403-b6e9-4918-92a8-9eb962f96fe2",
+      "title": {
+        "en": "Flash sale",
+        "ar": "تخفيض لفترة محدودة"
+      },
+      "icon": "sicon-discount-calculator",
+      "path": "home.flash-discount",
+      "fields": [
+        {
+          "type": "string",
+          "icon": "sicon-format-text-alt",
+          "label": "العنوان",
+          "multilanguage": true,
+          "id": "title",
+          "value": "عروض تنتهي قريباً",
+          "required": false,
+          "format": "text",
+          "description": "اتركه فارغاً لإخفائه.",
+          "placeholder": "مثال: تخفيضات نهاية الموسم",
+          "minLength": 0,
+          "maxLength": 80
+        },
+        {
+          "type": "string",
+          "icon": "sicon-typography",
+          "label": "نص توضيحي",
+          "multilanguage": true,
+          "id": "description",
+          "value": null,
+          "required": false,
+          "format": "textarea",
+          "description": null,
+          "placeholder": "مثال: خصومات حتى ٥٠٪ على مختارات الموسم",
+          "minLength": 0,
+          "maxLength": 200
+        },
+        {
+          "type": "string",
+          "icon": "sicon-calendar-time",
+          "label": "ينتهي العرض في",
+          "id": "end_date",
+          "value": "",
+          "required": false,
+          "format": "text",
+          "placeholder": "2026-12-31 23:59",
+          "description": "بتوقيت السعودية، بالشكل: سنة-شهر-يوم ساعة:دقيقة. يظهر عدّاد تنازلي حتى هذا الوقت، ويختفي القسم بعد انتهاء العرض. اتركه فارغاً ليتبع العدّاد أقرب تاريخ انتهاء تخفيض على المنتجات نفسها.",
+          "minLength": 0,
+          "maxLength": 20
+        },
+        {
+          "type": "items",
+          "icon": "sicon-keyboard_arrow_down",
+          "label": "المنتجات",
+          "id": "products",
+          "format": "dropdown-list",
+          "description": "اتركها فارغة لعرض كل المنتجات المخفضة في المتجر.",
+          "selected": [],
+          "options": [],
+          "required": false,
+          "multichoice": true,
+          "source": "products",
+          "searchable": true,
+          "minLength": 0,
+          "maxLength": 12,
+          "value": []
+        },
+        {
+          "type": "number",
+          "icon": "sicon-list",
+          "label": "عدد المنتجات",
+          "id": "limit",
+          "format": "integer",
+          "value": 8,
+          "required": false,
+          "description": "أقصى عدد للمنتجات في القسم."
+        }
+      ]
+    },
+    {
       "key": "9a758d20-2ce4-4782-91fe-c04466464588",
       "title": {
         "en": "Animated products with a background",
@@ -2261,8 +2340,8 @@
           "id": "background_color",
           "format": "color",
           "required": false,
-          "value": "#f9fafb",
-          "description": "لون خلفية العنصر خلف المقالات. اللون الرمادي الفاتح هو الافتراضي."
+          "value": "#f3eee7",
+          "description": "لون خلفية العنصر خلف المقالات. الرملي الفاتح هو الافتراضي."
         },
         {
           "type": "items",
