@@ -12,6 +12,12 @@
   color: var(--wj-ink);
 }
 
+/* The engine focuses the panel when it opens; the ring around the whole drawer is noise. */
+.wj-side-cart:focus,
+.wj-side-cart:focus-visible {
+  outline: none;
+}
+
 .wj-side-cart__head {
   display: flex;
   align-items: center;
