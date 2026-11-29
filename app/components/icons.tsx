@@ -315,6 +315,15 @@ export const UserIcon = (props: SVGProps<SVGSVGElement>) => (
   </svg>
 );
 
+export const HeartIcon = (props: SVGProps<SVGSVGElement>) => (
+  <svg {...base} {...props}>
+    <path
+      d="M19.463 3.994C16.781 2.349 14.44 3.012 13.034 4.068C12.458 4.501 12.17 4.718 12 4.718C11.83 4.718 11.542 4.501 10.966 4.068C9.56 3.012 7.219 2.349 4.537 3.994C1.018 6.153 0.222 13.274 8.34 19.284C9.886 20.428 10.659 21 12 21C13.341 21 14.114 20.428 15.66 19.284C23.778 13.274 22.982 6.153 19.463 3.994Z"
+      {...stroke}
+    />
+  </svg>
+);
+
 export const CalendarIcon = (props: SVGProps<SVGSVGElement>) => (
   <svg {...base} {...props}>
     <path d="M16 2V6M8 2V6" {...stroke} />

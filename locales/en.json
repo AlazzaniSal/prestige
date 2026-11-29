@@ -101,5 +101,8 @@
   "blocks.product_card.wishlist": "Add to wishlist",
   "blocks.product_card.rating": "Rating",
   "blocks.product_card.was": "Was",
-  "blocks.product_card.from": "From"
+  "blocks.product_card.from": "From",
+  "blocks.header.search_field": "Search products",
+  "blocks.header.wishlist": "Wishlist",
+  "blocks.header.shop_now": "Shop now"
 }

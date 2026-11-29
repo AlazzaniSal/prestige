@@ -101,5 +101,8 @@
   "blocks.product_card.wishlist": "أضف إلى المفضلة",
   "blocks.product_card.rating": "التقييم",
   "blocks.product_card.was": "السعر قبل الخصم",
-  "blocks.product_card.from": "يبدأ من"
+  "blocks.product_card.from": "يبدأ من",
+  "blocks.header.search_field": "ابحث عن منتج",
+  "blocks.header.wishlist": "المفضلة",
+  "blocks.header.shop_now": "تسوّق الآن"
 }

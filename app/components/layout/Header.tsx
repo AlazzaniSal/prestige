@@ -7,8 +7,10 @@ import { SallaCartSummary } from '@salla.sa/twilight-components-react/cart-summa
 import { useTwilight } from '@salla.sa/twilight-theme-engine/providers';
 import { useTranslation } from '@salla.sa/twilight-theme-engine/i18n';
 import { HookSlot } from '@salla.sa/twilight-theme-engine/hooks';
-import { Image } from '@salla.sa/twilight-theme-engine/common';
-import { MapPinIcon, SearchIcon, ShoppingBagIcon } from '../icons';
+import { Image, Link } from '@salla.sa/twilight-theme-engine/common';
+import { useWishlist } from '@salla.sa/twilight-theme-engine/hooks/useWishlist';
+import { useNumber } from '@salla.sa/twilight-theme-engine/hooks';
+import { HeartIcon, MapPinIcon, SearchIcon, ShoppingBagIcon } from '../icons';
 import { useAppSafeAreaTop } from '../../hooks/useAppSafeAreaTop';
 import { useNavHasContent } from '../../hooks/useNavHasContent';
 import { HOME_ROUTE_ID, PRODUCT_ROUTE_ID } from '../../lib/routeIds';
@@ -37,6 +39,35 @@ function SearchButton({ label }: { label: string }) {
     >
       <SearchIcon aria-hidden="true" />
     </button>
+  );
+}
+
+/**
+ * Wajaha's search field at the start of the bar (`lg+`): reads as an input, opens the
+ * same Salla search modal as the icon. Its visible text is its accessible name.
+ */
+function SearchField({ placeholder }: { placeholder: string }) {
+  return (
+    <button type="button" className="site-header__search-field" onClick={openSearch}>
+      <SearchIcon aria-hidden="true" />
+      <span>{placeholder}</span>
+    </button>
+  );
+}
+
+/** The wishlist page, with how many products are saved. */
+function WishlistLink({ label }: { label: string }) {
+  const { count } = useWishlist();
+  const { format } = useNumber();
+  return (
+    <Link to="/wishlist" className="header-action site-header__wishlist" aria-label={label}>
+      <HeartIcon aria-hidden="true" />
+      {count > 0 && (
+        <span className="site-header__count" aria-hidden="true">
+          {format(count)}
+        </span>
+      )}
+    </Link>
   );
 }
 
@@ -89,20 +120,23 @@ function HeaderIntro({ isHomePage }: { isHomePage: boolean }) {
 }
 
 /**
- * Rebuilt storefront header — swapped in via `<TwilightProvider layout={ThemeLayout}>`.
+ * Wajaha's storefront header — swapped in via `<TwilightProvider layout={ThemeLayout}>`.
  *
- * Two layouts, chosen by the `header_layout` theme setting:
- *  - **lite** (default): centered logo, a menu button that opens the slide-in
- *    drawer, action icons, then a store-name / description / social row.
- *  - **default**: a `lg+` top bar ({@link HeaderTopnav}) with the footer menu +
- *    language / branch / currency switchers, then a row of logo · horizontal
- *    mega-menu (`HeaderMainMenu`) · action icons. Below `lg` it collapses to the
- *    same mobile bar as lite (burger + drawer + icons).
+ * On `lg+` the logo sits in the middle of the bar, a search field before it and
+ * the icons (account, wishlist with its count, cart) after it. Two layouts, chosen
+ * by the `header_layout` theme setting:
+ *  - **default** (Wajaha's default): a top bar ({@link HeaderTopnav}) with the
+ *    footer menu, the language / branch / currency switchers and the contacts;
+ *    the bar; and under it the menu in a row of its own (`HeaderMainMenu`, mega
+ *    panels with columns, an image and featured products), pinned with the bar.
+ *  - **lite**: a menu button that opens the slide-in drawer instead of the menu
+ *    row, and an optional store-name / description / social row.
+ * Below `lg` both collapse to the mobile bar (burger + drawer + icons).
  *
  * The menu opens a slide-in drawer at every breakpoint ({@link HeaderNav}); the
  * search icon opens the Salla search modal through the `search::open` event
  * (the `<SallaSearch />` instance mounted at the end of this header). Styling
- * lives in `styles/04-components/header.scss`. The `header:start` / `header:end`
+ * lives in `styles/04-components/header.scss` and `header-wajaha.scss`. The `header:start` / `header:end`
  * hook slots are kept for installed apps.
  *
  * The drawer's open state can be lifted: pass `navOpen` + `onNavOpenChange` and
@@ -249,6 +283,7 @@ export function Header({ navOpen: navOpenProp, onNavOpenChange }: HeaderProps = 
                   </span>
                 </button>
               )}
+              <SearchField placeholder={t('blocks.header.search_field', 'Search products')} />
             </div>
 
             <a className="site-header__brand" href={store?.url || '/'}>
@@ -264,26 +299,32 @@ export function Header({ navOpen: navOpenProp, onNavOpenChange }: HeaderProps = 
               <BrandName className="sr-only">{store?.name || 'Store'}</BrandName>
             </a>
 
-            {isDefaultLayout && (
-              <nav
-                className="site-header__mainmenu"
-                aria-label={t('blocks.header.main_menu', 'Menu')}
-              >
-                <HeaderMainMenu />
-              </nav>
-            )}
-
             <div className="site-header__actions">
+              <SearchButton label={searchLabel} />
               <SallaUserMenu avatarOnly showHeader relativeDropdown className="header-action" />
               {store?.scope && (
                 <ScopeButton label={store.scope.name || t('blocks.header.branches', 'Branches')} />
               )}
+              <WishlistLink label={t('blocks.header.wishlist', 'Wishlist')} />
               <SallaCartSummary className="header-action">
                 <ShoppingBagIcon slot="icon" aria-hidden="true" />
               </SallaCartSummary>
-              <SearchButton label={searchLabel} />
             </div>
           </div>
+
+          {/* Wajaha: the menu has its own row under the logo, and pins with the bar. */}
+          {isDefaultLayout && (
+            <div className="site-header__menu-row">
+              <div className="container site-header__menu-row-inner">
+                <nav
+                  className="site-header__mainmenu"
+                  aria-label={t('blocks.header.main_menu', 'Menu')}
+                >
+                  <HeaderMainMenu />
+                </nav>
+              </div>
+            </div>
+          )}
         </div>
       </div>
 

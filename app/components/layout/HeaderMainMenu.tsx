@@ -8,7 +8,7 @@ import {
   type MouseEvent,
 } from 'react';
 import { useQuery } from '@tanstack/react-query';
-import { Link } from '@salla.sa/twilight-theme-engine/common';
+import { Image, Link } from '@salla.sa/twilight-theme-engine/common';
 import { useTranslation } from '@salla.sa/twilight-theme-engine/i18n';
 import { useTwilight } from '@salla.sa/twilight-theme-engine/providers';
 import { menu } from '@salla.sa/twilight-theme-engine/api/menu';
@@ -181,16 +181,25 @@ function MenuItems({ items, root }: { items: MenuItem[]; root: boolean }) {
 }
 
 /**
- * One menu item: its link, and a panel of its children when it has any. With
- * featured products it is a mega panel, which loads them the first time it
- * opens rather than with the page.
+ * One menu item: its link, and a panel of its children when it has any.
+ *
+ * A top-level item opens a full-width mega panel (Wajaha) when its children have
+ * children of their own, or the merchant attached an image to it: each child is a
+ * column heading with its own links under it, and the image is a tile at the end.
+ * Featured products make a mega panel too, at any level. The image and the products
+ * load the first time the panel opens, not with the page.
  */
 function MenuEntry({ item, root }: { item: MenuItem; root: boolean }) {
   const children = item.children ?? [];
   const hasChildren = children.length > 0;
   const productIds = hasChildren ? menuProductIds(item) : [];
-  const isMega = productIds.length > 0;
+  const hasProducts = productIds.length > 0;
   const isMore = item.id === MORE_MENU_ID;
+  // "More" keeps its dropdown: its children are the items that didn't fit the row.
+  const wide = root && !isMore;
+  const hasGrandchildren = wide && children.some((child) => (child.children?.length ?? 0) > 0);
+  const featureImage = wide && hasChildren ? item.image || null : null;
+  const isMega = hasProducts || hasGrandchildren || !!featureImage;
   const [opened, setOpened] = useState(false);
   const [placement, setPlacement] = useState<NestedPlacement>(END_PLACEMENT);
   const [shift, setShift] = useState(0);
@@ -252,7 +261,9 @@ function MenuEntry({ item, root }: { item: MenuItem; root: boolean }) {
           ref={panelRef}
           // A mega panel whose links need columns stacks its products below
           // them: beside them, the cards would be left too little width.
-          className={`s-menu-sub-menu${isMega && columns > 1 ? ' is-stacked' : ''}`}
+          className={`s-menu-sub-menu${
+            hasProducts && (columns > 1 || hasGrandchildren) ? ' is-stacked' : ''
+          }`}
           {...(shift || placement.maxWidth !== undefined
             ? {
                 style: {
@@ -265,20 +276,88 @@ function MenuEntry({ item, root }: { item: MenuItem; root: boolean }) {
               }
             : {})}
         >
-          <ul
-            {...(columns > 1
-              ? {
-                  className: 's-menu-columns',
-                  style: { '--menu-columns': columns } as CSSProperties,
-                }
-              : {})}
-          >
-            <MenuItems items={children} root={false} />
-          </ul>
-          {isMega && opened && <MegaProducts ids={productIds} />}
+          {hasGrandchildren ? (
+            <MegaColumns items={children} />
+          ) : (
+            <ul
+              {...(columns > 1
+                ? {
+                    className: 's-menu-columns',
+                    style: { '--menu-columns': columns } as CSSProperties,
+                  }
+                : {})}
+            >
+              <MenuItems items={children} root={false} />
+            </ul>
+          )}
+          {featureImage && opened && <MegaFeature item={item} image={featureImage} />}
+          {hasProducts && opened && <MegaProducts ids={productIds} />}
         </div>
       )}
     </li>
+  );
+}
+
+/**
+ * A mega panel's links in columns: each child is a heading, its own children the
+ * links under it. Deeper levels are left to the drawer and the category pages.
+ */
+function MegaColumns({ items }: { items: MenuItem[] }) {
+  return (
+    <div
+      className="s-menu-mega-columns"
+      style={{ '--mega-columns': Math.min(items.length, 5) } as CSSProperties}
+    >
+      {items.map((child) => (
+        <div key={`${String(child.id)}-${child.url}`} className="s-menu-mega-column">
+          <MenuLink item={child} className="s-menu-mega-heading" />
+          {!!child.children?.length && (
+            <ul>
+              {child.children.map((grandchild) => (
+                <li key={`${String(grandchild.id)}-${grandchild.url}`}>
+                  <MenuLink item={grandchild} />
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+      ))}
+    </div>
+  );
+}
+
+function MenuLink({ item, className }: { item: MenuItem; className?: string }) {
+  return (
+    <Link
+      to={item.url}
+      className={className}
+      {...(item.target && item.target !== '_self'
+        ? { target: item.target, rel: 'noopener noreferrer' }
+        : {})}
+    >
+      {item.title}
+    </Link>
+  );
+}
+
+/** The image the merchant attached to a top-level item, as a tile that opens it. */
+function MegaFeature({ item, image }: { item: MenuItem; image: string }) {
+  const { t } = useTranslation();
+  return (
+    <Link to={item.url} className="s-menu-mega-feature">
+      <Image
+        src={image}
+        alt=""
+        width={320}
+        height={400}
+        sizes="320px"
+        srcSetWidths={[320, 480, 640]}
+      />
+      <span className="s-menu-mega-feature-text">
+        <span className="s-menu-mega-feature-title">{item.title}</span>
+        <span className="s-menu-mega-feature-cta">{t('blocks.header.shop_now', 'Shop now')}</span>
+      </span>
+    </Link>
   );
 }
 

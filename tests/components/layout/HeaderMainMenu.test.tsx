@@ -8,6 +8,7 @@ interface Node {
   title: string;
   url: string;
   products?: unknown;
+  image?: string | null;
   children?: Node[];
 }
 
@@ -58,6 +59,7 @@ vi.mock('@salla.sa/twilight-theme-engine/common', () => ({
       {children}
     </a>
   ),
+  Image: ({ src }: { src: string }) => <img src={src} alt="" />,
 }));
 vi.mock('../../../app/components/product', () => ({
   ProductCard: ({ product }: { product: { name: string } }) => (
@@ -164,30 +166,94 @@ describe('HeaderMainMenu', () => {
     expect(rootTitles(container)).toEqual(['Item 1', 'Item 2', 'More']);
   });
 
-  it('lays a long nested list out in columns too', () => {
+  it("shows a top-level item's sub-categories as columns, each with its own links", () => {
     state.items = [
       {
         id: 1,
-        title: 'Home',
-        url: '/home',
+        title: 'Women',
+        url: '/women',
         children: [
           {
             id: 2,
-            title: 'Rooms',
-            url: '/rooms',
+            title: 'Dresses',
+            url: '/dresses',
             children: Array.from({ length: 12 }, (_, i) => ({
               id: 100 + i,
-              title: `Room ${i}`,
-              url: `/room-${i}`,
+              title: `Dress ${i}`,
+              url: `/dress-${i}`,
             })),
           },
+          { id: 3, title: 'Abayas', url: '/abayas' },
         ],
       },
     ];
     const { container } = render(<HeaderMainMenu />);
-    const list = container.querySelector('.s-menu-non-root-level > .s-menu-sub-menu > ul')!;
+    const item = container.querySelector('.s-menu-root-level')!;
+    expect(item.classList.contains('s-menu-mega-menu')).toBe(true);
+    const columns = item.querySelector<HTMLElement>('.s-menu-mega-columns')!;
+    expect(columns.style.getPropertyValue('--mega-columns')).toBe('2');
+    expect(
+      Array.from(columns.querySelectorAll('.s-menu-mega-heading'), (a) => a.getAttribute('href'))
+    ).toEqual(['/dresses', '/abayas']);
+    expect(columns.querySelectorAll('.s-menu-mega-column:first-child li a')).toHaveLength(12);
+    // Columns, not fly-out panels.
+    expect(item.querySelector('.s-menu-non-root-level')).toBeNull();
+  });
+
+  it('lays a long nested list out in columns too, under "More"', () => {
+    state.available = 350; // two items fit; the rest move under "More"
+    state.items = [
+      { id: 1, title: 'Item 1', url: '/item-1' },
+      { id: 2, title: 'Item 2', url: '/item-2' },
+      { id: 3, title: 'Item 3', url: '/item-3' },
+      {
+        id: 4,
+        title: 'Rooms',
+        url: '/rooms',
+        children: Array.from({ length: 12 }, (_, i) => ({
+          id: 100 + i,
+          title: `Room ${i}`,
+          url: `/room-${i}`,
+        })),
+      },
+    ];
+    const { container } = render(<HeaderMainMenu />);
+    const list = container.querySelector(
+      '[data-more-menu] .s-menu-non-root-level > .s-menu-sub-menu > ul'
+    )!;
     expect(list.classList.contains('s-menu-columns')).toBe(true);
     expect((list as HTMLElement).style.getPropertyValue('--menu-columns')).toBe('2');
+  });
+
+  it("shows the image the merchant attached to a top-level item, once its panel opens", () => {
+    state.items = [
+      {
+        id: 1,
+        title: 'Women',
+        url: '/women',
+        image: 'https://cdn.test/women.jpg',
+        children: [{ id: 2, title: 'Dresses', url: '/dresses' }],
+      },
+    ];
+    const { container } = render(<HeaderMainMenu />);
+    const item = container.querySelector('.s-menu-root-level')!;
+    expect(item.classList.contains('s-menu-mega-menu')).toBe(true);
+    expect(item.querySelector('.s-menu-mega-feature')).toBeNull();
+
+    fireEvent.mouseEnter(item);
+    const feature = item.querySelector('.s-menu-mega-feature')!;
+    expect(feature.getAttribute('href')).toBe('/women');
+    expect(feature.querySelector('img')?.getAttribute('src')).toBe('https://cdn.test/women.jpg');
+    expect(feature.textContent).toContain('Shop now');
+  });
+
+  it('keeps a plain dropdown for a top-level item with only links under it', () => {
+    state.items = [
+      { id: 1, title: 'Sale', url: '/sale', children: [{ id: 2, title: 'Shoes', url: '/shoes' }] },
+    ];
+    const { container } = render(<HeaderMainMenu />);
+    expect(container.querySelector('.s-menu-mega-menu')).toBeNull();
+    expect(container.querySelector('.s-menu-root-level > .s-menu-sub-menu > ul')).toBeTruthy();
   });
 
   // A root item that gains children gets a caret and grows: measured again.
@@ -247,21 +313,20 @@ describe('HeaderMainMenu', () => {
     });
   });
 
+  // A top-level item opens columns, so rows with panels of their own are the
+  // items moved under "More".
   describe('nested panel direction', () => {
     beforeEach(() => {
+      state.available = 350; // two items fit; the rest move under "More"
       state.items = [
+        { id: 1, title: 'Item 1', url: '/item-1' },
+        { id: 2, title: 'Item 2', url: '/item-2' },
+        { id: 3, title: 'Item 3', url: '/item-3' },
         {
-          id: 1,
-          title: 'Home',
-          url: '/home',
-          children: [
-            {
-              id: 2,
-              title: 'Rooms',
-              url: '/rooms',
-              children: [{ id: 3, title: 'Kitchen', url: '/kitchen' }],
-            },
-          ],
+          id: 4,
+          title: 'Rooms',
+          url: '/rooms',
+          children: [{ id: 5, title: 'Kitchen', url: '/kitchen' }],
         },
       ];
     });

@@ -1,0 +1,388 @@
+/* =========================================================================
+   Wajaha header — loaded right after header.scss (app, critical, critical-product).
+
+   Desktop (lg+):  [ search field ]      LOGO      [ search · account · ♡ · bag ]
+                   ───────────── menu, centred, in its own row ─────────────
+   The menu row exists in the "default" header layout; "lite" keeps the burger
+   and the drawer. Both rows pin together on scroll and tighten up.
+   Phones and tablets keep the starter's bar (burger · logo · icons) in Wajaha's
+   colours. Markup: Header.tsx, HeaderMainMenu.tsx.
+   ========================================================================= */
+
+/* --- icons ---------------------------------------------------------------- */
+.header-action {
+  color: var(--wj-ink);
+  border-radius: 9999px;
+
+  &:hover {
+    color: var(--wj-ink);
+    background-color: var(--wj-soft);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--wj-ink);
+    outline-offset: 2px;
+  }
+}
+
+.site-header__wishlist {
+  position: relative;
+}
+
+/* Counts on the heart and the bag: a small ink disc at the icon's top end. */
+.site-header__count,
+.site-header .s-cart-summary-count {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  min-width: 1.125rem;
+  height: 1.125rem;
+  padding: 0 0.25rem;
+  border-radius: 9999px;
+  background-color: var(--wj-ink);
+  color: var(--wj-canvas);
+  font-size: 0.625rem;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.site-header__count {
+  inset-block-start: 0.25rem;
+  inset-inline-end: 0.125rem;
+}
+
+.site-header .s-cart-summary-count {
+  inset: auto;
+  /* Its box is the 24px icon, not the 40px button: sit off its corner.
+     header.scss sets `top: auto !important` for the starter's bubble under the bag. */
+  top: -0.375rem !important;
+  inset-inline-end: -0.625rem;
+  width: auto;
+  transform: none;
+}
+
+/* The heart has the bottom bar's account sheet on phones. */
+@media (max-width: 767px) {
+  .site-header__wishlist {
+    display: none;
+  }
+}
+
+/* --- search field (lg+) ----------------------------------------------------- */
+.site-header__search-field {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .site-header__search-field {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.625rem;
+    width: min(100%, 16rem);
+    height: 2.5rem;
+    padding: 0 0.125rem;
+    border: 0;
+    border-bottom: 1px solid var(--wj-line);
+    background: transparent;
+    color: var(--wj-muted);
+    font-size: 0.875rem;
+    text-align: start;
+    cursor: text;
+    transition:
+      border-color 0.2s ease,
+      color 0.2s ease;
+
+    svg {
+      flex: none;
+      width: 1.125rem;
+      height: 1.125rem;
+      color: var(--wj-ink);
+    }
+
+    span {
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+    }
+
+    &:hover {
+      border-color: var(--wj-ink);
+      color: var(--wj-ink-soft);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--wj-ink);
+      outline-offset: 2px;
+    }
+  }
+
+  /* The field replaces the icon. */
+  .header-action.site-header__search {
+    display: none;
+  }
+
+  /* Both layouts: logo in the middle, the field before it, the icons after it. */
+  .site-header .site-header__bar-inner {
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    gap: 1.5rem;
+    min-height: 84px;
+  }
+
+  .site-header__bar.is-scrolled .site-header__bar-inner {
+    min-height: 60px;
+  }
+
+  .site-header .site-header__brand {
+    justify-self: center;
+  }
+
+  .site-header .site-header__nav-toggle {
+    display: flex;
+    gap: 1rem;
+    justify-self: stretch;
+  }
+
+  .site-header .site-header__actions {
+    gap: 0.25rem;
+  }
+
+  /* The default layout has the menu row, so no burger. */
+  .site-header--default .site-header__nav-toggle > .header-action {
+    display: none;
+  }
+
+  .site-header--default .site-header__bar-outer {
+    min-height: calc(84px + 3.25rem + 1px);
+  }
+
+  .site-header--lite .site-header__bar-outer {
+    min-height: 84px;
+  }
+}
+
+/* --- menu row (default layout, lg+) ---------------------------------------- */
+.site-header__menu-row {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .site-header--default .site-header__menu-row {
+    display: block;
+    border-top: 1px solid var(--wj-line);
+  }
+
+  /* Positioned: a mega panel spans this row's width, right under it. */
+  .site-header__menu-row-inner {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    min-height: 3.25rem;
+    transition: min-height 0.25s ease;
+  }
+
+  .site-header__bar.is-scrolled .site-header__menu-row-inner {
+    min-height: 2.75rem;
+  }
+
+  .site-header--default .site-header__mainmenu {
+    width: 100%;
+
+    .main-menu {
+      column-gap: 0.25rem;
+    }
+
+    /* Root items: quiet text, an ink rule that draws in from the start on hover. */
+    /* The link fills the row's height: its rule sits under the text, and the
+       pointer never crosses a gap on its way down to the panel. */
+    .s-menu-root-level > a {
+      position: relative;
+      align-self: stretch;
+      gap: 0.25rem;
+      padding: 0 0.875rem;
+      border-radius: 0;
+      color: var(--wj-ink-soft);
+      font-size: 0.875rem;
+      font-weight: 500;
+      letter-spacing: 0.01em;
+
+      &::before {
+        content: '';
+        position: absolute;
+        inset-inline: 0.875rem;
+        bottom: 0.625rem;
+        height: 1px;
+        background-color: var(--wj-ink);
+        transform: scaleX(0);
+        transform-origin: var(--wj-rule-origin, right);
+        transition: transform 0.3s var(--wj-ease);
+      }
+
+      &:hover {
+        color: var(--wj-ink);
+      }
+    }
+
+    .s-menu-root-level:hover > a,
+    .s-menu-root-level:focus-within > a {
+      color: var(--wj-ink);
+
+      &::before {
+        transform: scaleX(1);
+      }
+    }
+
+    /* Panels: flat ivory sheets with a hairline and a soft drop. */
+    .s-menu-sub-menu {
+      border-color: var(--wj-line);
+      border-radius: var(--wj-radius);
+      background-color: var(--wj-surface);
+      box-shadow: 0 24px 48px -28px rgb(23 21 19 / 0.28);
+    }
+
+    .s-menu-sub-menu a {
+      border-radius: var(--wj-radius);
+      color: var(--wj-ink-soft);
+
+      &:hover {
+        background-color: var(--wj-soft);
+        color: var(--wj-ink);
+      }
+    }
+
+    /* A mega panel from the row spans the container, flush under the row. */
+    .s-menu-root-level.s-menu-mega-menu > .s-menu-sub-menu {
+      gap: 2.5rem;
+      padding: 2rem 2.25rem;
+      border-top-color: var(--wj-line);
+    }
+  }
+
+  [dir='ltr'] {
+    --wj-rule-origin: left;
+  }
+}
+
+/* --- mega panel contents ------------------------------------------------- */
+@media (min-width: 1024px) {
+  .site-header--default .site-header__mainmenu {
+    .s-menu-mega-columns {
+      display: grid;
+      flex: 1 1 auto;
+      grid-template-columns: repeat(var(--mega-columns, 4), minmax(9rem, 13rem));
+      gap: 1.75rem 2rem;
+      align-content: start;
+      min-width: 0;
+
+      ul {
+        display: flex;
+        flex-direction: column;
+        gap: 0.125rem;
+      }
+
+      li a {
+        padding: 0.3125rem 0;
+        color: var(--wj-muted);
+        font-size: 0.875rem;
+        white-space: normal;
+
+        &:hover {
+          background: none;
+          color: var(--wj-ink);
+          text-decoration: underline;
+          text-decoration-color: var(--wj-accent);
+          text-underline-offset: 4px;
+        }
+      }
+    }
+
+    .s-menu-mega-column {
+      min-width: 0;
+    }
+
+    a.s-menu-mega-heading {
+      display: block;
+      margin-bottom: 0.5rem;
+      padding: 0 0 0.5rem;
+      border-bottom: 1px solid var(--wj-line);
+      border-radius: 0;
+      color: var(--wj-ink);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      letter-spacing: var(--wj-tracking-caps);
+      white-space: normal;
+
+      &:hover {
+        background: none;
+        color: var(--wj-ink);
+        border-color: var(--wj-ink);
+      }
+    }
+
+    /* The merchant's image for the item, at the panel's end. */
+    a.s-menu-mega-feature {
+      position: relative;
+      display: block;
+      flex: none;
+      width: 15rem;
+      aspect-ratio: 4 / 5;
+      overflow: hidden;
+      padding: 0;
+      border-radius: var(--wj-radius);
+      background-color: var(--wj-soft);
+
+      img {
+        width: 100%;
+        height: 100%;
+        transition: transform 0.9s var(--wj-ease);
+      }
+
+      &:hover {
+        background-color: var(--wj-soft);
+
+        img {
+          transform: scale(1.04);
+        }
+      }
+    }
+
+    .s-menu-mega-feature-text {
+      position: absolute;
+      inset: auto 0 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      padding: 2.5rem 1rem 1rem;
+      background: linear-gradient(to top, rgb(23 21 19 / 0.6), transparent);
+      color: #fff;
+    }
+
+    .s-menu-mega-feature-title {
+      font-size: 1rem;
+      font-weight: 600;
+    }
+
+    .s-menu-mega-feature-cta {
+      align-self: flex-start;
+      font-size: 0.8125rem;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+  }
+}
+
+/* --- phones and tablets: drawer in Wajaha's colours ----------------------- */
+.site-nav-drawer {
+  background-color: var(--wj-canvas);
+}
+
+.site-nav-drawer__link {
+  color: var(--wj-ink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-header--default .site-header__mainmenu .s-menu-root-level > a::before,
+  .site-header__menu-row-inner,
+  .s-menu-mega-feature img {
+    transition: none;
+  }
+}

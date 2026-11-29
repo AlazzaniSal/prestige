@@ -40,11 +40,22 @@ vi.mock('@salla.sa/twilight-theme-engine/i18n', () => ({
 
 vi.mock('@salla.sa/twilight-theme-engine/hooks', () => ({
   HookSlot: ({ name }: { name: string }) => <div data-hook-slot={name} />,
+  useNumber: () => ({ format: (n: number) => String(n) }),
+}));
+
+const wishlist = { count: 0 };
+vi.mock('@salla.sa/twilight-theme-engine/hooks/useWishlist', () => ({
+  useWishlist: () => ({ count: wishlist.count }),
 }));
 
 vi.mock('@salla.sa/twilight-theme-engine/common', () => ({
   Image: (props: Record<string, unknown>) => (
     <img alt={String(props.alt ?? '')} src={String(props.src ?? '')} />
+  ),
+  Link: ({ to, children, ...props }: { to: string; children?: React.ReactNode }) => (
+    <a href={to} {...props}>
+      {children}
+    </a>
   ),
 }));
 
@@ -90,6 +101,7 @@ beforeEach(() => {
   state.isHome = true;
   state.routeIds = [];
   nav.hasContent = true;
+  wishlist.count = 0;
 });
 
 afterEach(() => {
@@ -286,6 +298,49 @@ describe('Header', () => {
     const { getByLabelText } = render(<Header />);
     fireEvent.click(getByLabelText('Search'));
     expect(dispatch).toHaveBeenCalledWith('search::open');
+  });
+
+  it('opens the same search from the search field, named by its visible text', () => {
+    const dispatch = vi.fn();
+    (window as unknown as { salla: unknown }).salla = { event: { dispatch } };
+    const { getByRole } = render(<Header />);
+    fireEvent.click(getByRole('button', { name: 'Search products' }));
+    expect(dispatch).toHaveBeenCalledWith('search::open');
+  });
+
+  it('links to the wishlist, with the saved count once there is one', () => {
+    const { container, getByLabelText, rerender } = render(<Header />);
+    const link = getByLabelText('Wishlist');
+    expect(link.getAttribute('href')).toBe('/wishlist');
+    expect(container.querySelector('.site-header__count')).toBeNull();
+
+    wishlist.count = 3;
+    rerender(<Header />);
+    expect(container.querySelector('.site-header__wishlist .site-header__count')?.textContent).toBe(
+      '3'
+    );
+  });
+
+  it('gives the default layout its menu a row of its own, inside the pinned bar', () => {
+    vi.stubGlobal(
+      'IntersectionObserver',
+      class {
+        observe() {}
+        unobserve() {}
+        disconnect() {}
+      }
+    );
+    state.theme = { settings: { header_layout: 'default' } };
+    const { container } = render(<Header />);
+    const row = container.querySelector('.site-header__bar > .site-header__menu-row')!;
+    expect(row.querySelector('nav.site-header__mainmenu [data-testid="header-main-menu"]')).toBeTruthy();
+    expect(container.querySelector('.site-header__bar-inner .site-header__mainmenu')).toBeNull();
+  });
+
+  it('has no menu row in the lite layout, which opens the drawer instead', () => {
+    state.theme = { settings: { header_layout: 'lite' } };
+    const { container } = render(<Header />);
+    expect(container.querySelector('.site-header__menu-row')).toBeNull();
   });
 
   it('pins the bar on scroll by default (header_is_sticky unset)', () => {

@@ -39,6 +39,14 @@ An editorial, premium fashion theme for Salla stores, built on the Twilight Reac
 - إعدادات التاجر: `product_card_hover_image` و `product_card_show_brand`
 - تحافظ على `#product-card-<id>` و `.s-product-card-entry` و `.s-product-card-wishlist-btn[data-id]` لأن تطبيقات سلة تعتمد عليها
 
+## الهيدر
+
+`app/components/layout/Header.tsx` و `HeaderMainMenu.tsx`، وتنسيق وجاهة في `app/styles/04-components/header-wajaha.scss` (يُحمَّل بعد `header.scss`).
+
+- الكمبيوتر: حقل بحث، ثم الشعار في الوسط، ثم الحساب والمفضلة والسلة. القائمة في سطر خاص تحتها في التخطيط الافتراضي
+- القائمة الكبيرة: تصنيف له أقسام فرعية يفتح أعمدة بعناوين، وصورة التصنيف من منشئ القوائم تظهر كبطاقة، والمنتجات المميزة ببطاقة وجاهة
+- الجوال: الشريط الأصلي (قائمة، شعار، أيقونات) بألوان وجاهة، والتنقل من الشريط السفلي
+
 ## الإعدادات الافتراضية لوجاهة
 
 - تخطيط الهيدر: الافتراضي (قائمة أفقية كاملة جاهزة للقائمة الكبيرة)
