@@ -19,6 +19,7 @@ import type { Product } from '@salla.sa/twilight-theme-engine/types';
 import type { ReactNode } from 'react';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { usePriceBump } from '../../hooks/usePriceBump';
+import { productOptionsConfig } from '../../lib/productOptions';
 import { ProductOptionsPanel, type PanelOption } from '../common/ProductOptionsPanel';
 
 /** The web component's `type="submit"` path skips its own loader, so drive the
@@ -406,6 +407,11 @@ export function AddToCartForm({
 }: AddToCartFormProps) {
   const [activeCollapse, setActiveCollapse] = useState<string | null>(null);
   const formRef = useRef<HTMLFormElement>(null);
+  const { theme } = useTwilight();
+  // Wajaha: choice options (sizes) as buttons, unless the merchant prefers dropdowns.
+  const optionsConfig = productOptionsConfig(
+    theme?.settings as Record<string, unknown> | undefined
+  );
   // Replays the little pulse whenever the figures change (quantity / options).
   const priceBump = usePriceBump(
     product.sale_price,
@@ -485,6 +491,7 @@ export function AddToCartForm({
             ref={optionsRef}
             options={JSON.stringify(product.options)}
             productId={product.id}
+            config={optionsConfig}
           />
         </ProductOptionsPanel>
       )}

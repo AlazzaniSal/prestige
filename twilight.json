@@ -464,6 +464,17 @@
       "id": "product_options_collapsible",
       "format": "switch",
       "required": false,
+      "value": false,
+      "selected": false
+    },
+    {
+      "type": "boolean",
+      "icon": "sicon-list-play",
+      "label": "عرض الخيارات كأزرار",
+      "description": "الخيارات ذات الاختيار الواحد أو المتعدد (مثل المقاس) تظهر أزراراً متجاورة بدل القائمة المنسدلة. الألوان والصور تظهر كعينات في الحالتين.",
+      "id": "product_options_buttons",
+      "format": "switch",
+      "required": false,
       "value": true,
       "selected": true
     },
