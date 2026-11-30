@@ -86,6 +86,8 @@ export function ProductGallery({ product }: ProductGalleryProps) {
   // later than `hydrated` (which only means React has mounted; the slider web
   // component upgrades and initializes on its own, separate timeline).
   const [sliderReady, setSliderReady] = useState(false);
+  // The photo on show, for the thumbnail column (Wajaha, `lg+`).
+  const [active, setActive] = useState(0);
 
   // Twig Raed's fsLightbox; it reads `window` on import, so it loads once the slides are laid out.
   const lightboxReady = useRef(false);
@@ -182,6 +184,14 @@ export function ProductGallery({ product }: ProductGalleryProps) {
         </div>
       </div>
 
+      <div className="product-gallery__stage">
+      {hasManyImages && (
+        <ThumbRail
+          images={images}
+          active={active}
+          onSelect={(index) => void sliderRef.current?.slideTo(index)}
+        />
+      )}
       <SallaSlider
         ref={sliderRef}
         id={sliderId}
@@ -198,6 +208,9 @@ export function ProductGallery({ product }: ProductGalleryProps) {
           setSliderReady(true);
           hidePoster();
         }}
+        onSlideChange={(event: CustomEvent<{ activeIndex?: number } | undefined>) =>
+          setActive(event.detail?.activeIndex ?? 0)
+        }
       >
         {product.promotion_title && (
           <div className="promotion-title">{product.promotion_title}</div>
@@ -243,6 +256,7 @@ export function ProductGallery({ product }: ProductGalleryProps) {
           </div>
         )}
       </SallaSlider>
+      </div>
 
       {posterUrl && (
         <div className="product-gallery__poster" aria-hidden="true">
@@ -278,6 +292,7 @@ function galleryClassName(product: Product, first: ProductImage | undefined): st
   return [
     'product-gallery',
     first?.three_d_image_url && 'product-gallery--model',
+    (product.images?.length ?? 0) > 1 && 'product-gallery--rail',
     'sidebar relative md:top-24 w-full md:!w-2/4 rtl:ml-8 ltr:mr-8 pb-8 md:pb-16 overflow-hidden shrink-0',
     !product.has_metadata && 'md:sticky',
   ]
@@ -376,6 +391,41 @@ function ImageSlide({
         />
       </div>
     </a>
+  );
+}
+
+/**
+ * Wajaha's thumbnails on `lg+`: a column beside the photo, on its start side, in
+ * place of Swiper's row under it (hidden there, `product-gallery.scss`). Swiper's
+ * thumbs can't turn vertical after they start, so this drives the slider through
+ * its `slideTo` and follows its `slideChange`. Same image URLs as the row, so the
+ * browser loads each once.
+ */
+function ThumbRail({
+  images,
+  active,
+  onSelect,
+}: {
+  images: ProductImage[];
+  active: number;
+  onSelect: (index: number) => void;
+}) {
+  const { t } = useTranslation();
+  return (
+    <div className="product-gallery__rail" role="group" aria-label={t('blocks.gallery.photos', 'Product photos')}>
+      {images.map((image, index) => (
+        <button
+          key={image.id ?? image.three_d_image_url ?? image.video_url ?? image.url}
+          type="button"
+          className={`product-gallery__rail-thumb${image.video_url ? ' is-video' : ''}`}
+          aria-label={`${t('blocks.quick_view.photo', 'Photo')} ${index + 1}`}
+          aria-current={index === active ? 'true' : undefined}
+          onClick={() => onSelect(index)}
+        >
+          {image.url && <Image src={image.url} alt="" className="object-cover" noWrapper />}
+        </button>
+      ))}
+    </div>
   );
 }
 

@@ -128,5 +128,6 @@
   "blocks.side_cart.note": "Shipping and taxes are calculated at checkout",
   "blocks.side_cart.checkout": "Checkout",
   "blocks.side_cart.view_cart": "View bag",
-  "blocks.product_list.heading": "Products"
+  "blocks.product_list.heading": "Products",
+  "blocks.gallery.photos": "Product photos"
 }

@@ -19,22 +19,36 @@ vi.mock('@salla.sa/twilight-theme-engine/i18n', () => ({
 }));
 
 // The web component never upgrades in jsdom; report it laid out, as Swiper's afterInit does.
+// What the slider mock exposes: its `slideTo` method, and the last `onSlideChange` handler.
+const slider = vi.hoisted(() => ({
+  slideTo: vi.fn(),
+  onSlideChange: undefined as ((event: CustomEvent) => void) | undefined,
+}));
+
 vi.mock('@salla.sa/twilight-components-react/slider', () => ({
   // `ref` and `id` reach the element, as the real wrapper forwards them to `<salla-slider>`.
   SallaSlider: ({
     children,
     onAfterInit,
+    onSlideChange,
     ref,
     id,
   }: {
     children?: ReactNode;
     onAfterInit?: () => void;
+    onSlideChange?: (event: CustomEvent) => void;
     ref?: Ref<HTMLDivElement>;
     id?: string;
   }) => {
     useEffect(() => onAfterInit?.(), [onAfterInit]);
+    slider.onSlideChange = onSlideChange;
+    const attach = (el: HTMLDivElement | null) => {
+      if (el) Object.assign(el, { slideTo: slider.slideTo });
+      if (typeof ref === 'function') ref(el);
+      else if (ref) (ref as { current: HTMLDivElement | null }).current = el;
+    };
     return (
-      <div ref={ref} id={id}>
+      <div ref={attach} id={id}>
         {children}
       </div>
     );
@@ -272,5 +286,38 @@ describe('ProductGallery wishlist button', () => {
     ];
     const saved = render(<ProductGallery product={product} />);
     await waitFor(() => expect(heart(saved.container)?.getAttribute('aria-pressed')).toBe('true'));
+  });
+
+  describe('thumbnail column (lg+)', () => {
+    it('lists every photo beside the slider, the first one current', () => {
+      const { container, getAllByRole } = render(<ProductGallery product={product} />);
+      const stage = container.querySelector('.product-gallery__stage')!;
+      expect(stage.firstElementChild?.classList.contains('product-gallery__rail')).toBe(true);
+      expect(container.querySelector('.product-gallery')?.classList.contains('product-gallery--rail')).toBe(true);
+      const thumbs = getAllByRole('button', { name: /^Photo/ });
+      expect(thumbs).toHaveLength(product.images!.length);
+      expect(thumbs[0].getAttribute('aria-current')).toBe('true');
+      // A video thumb shows its cover frame with a play mark.
+      expect(thumbs[1].classList.contains('is-video')).toBe(true);
+    });
+
+    it('moves the slider to the photo picked, and follows the slider', () => {
+      slider.slideTo.mockClear();
+      const { getAllByRole } = render(<ProductGallery product={product} />);
+      const thumbs = getAllByRole('button', { name: /^Photo/ });
+      fireEvent.click(thumbs[1]);
+      expect(slider.slideTo).toHaveBeenCalledWith(1);
+
+      act(() => slider.onSlideChange?.(new CustomEvent('slideChange', { detail: { activeIndex: 1 } })));
+      expect(thumbs[1].getAttribute('aria-current')).toBe('true');
+      expect(thumbs[0].getAttribute('aria-current')).toBeNull();
+    });
+
+    it('has no column for a single photo', () => {
+      const single = { ...product, images: [product.images![0]] } as Product;
+      const { container } = render(<ProductGallery product={single} />);
+      expect(container.querySelector('.product-gallery__rail')).toBeNull();
+      expect(container.querySelector('.product-gallery--rail')).toBeNull();
+    });
   });
 });

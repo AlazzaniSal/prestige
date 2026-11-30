@@ -1,0 +1,105 @@
+/* =========================================================================
+   Wajaha product gallery — markup in ProductGallery.tsx. Loaded in app.scss
+   and critical-product.scss (above the fold on the product page).
+
+   `lg+`: the thumbnails stand in a column on the photo's start side
+   (`.product-gallery__rail`) instead of Swiper's row under it. Below `lg`
+   the row stays (tablets) or the dots do (phones).
+   ========================================================================= */
+
+.product-gallery__rail {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .product-gallery__stage {
+    display: grid;
+    grid-template-columns: 4.5rem minmax(0, 1fr);
+    column-gap: 0.75rem;
+  }
+
+  /* One photo: no column, the photo takes the width. */
+  .product-gallery__stage:not(:has(> .product-gallery__rail)) {
+    display: block;
+  }
+
+  /* As tall as the photo, never taller: it scrolls instead of stretching the row. */
+  .product-gallery__rail {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    height: 0;
+    min-height: 100%;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+  }
+
+  .product-gallery .s-slider-thumbs {
+    display: none !important;
+  }
+
+  /* The first photo's server copy covers the photo, not the column beside it. */
+  .product-gallery--rail .product-gallery__poster {
+    inset-inline-start: calc(4.5rem + 0.75rem);
+  }
+}
+
+.product-gallery__rail-thumb {
+  position: relative;
+  flex: none;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: var(--wj-radius);
+  background-color: var(--wj-soft);
+  opacity: 0.6;
+  cursor: pointer;
+  transition:
+    opacity 0.2s ease,
+    border-color 0.2s ease;
+
+  img {
+    width: 100%;
+    height: 100%;
+  }
+
+  &:hover,
+  &[aria-current='true'] {
+    opacity: 1;
+  }
+
+  &[aria-current='true'] {
+    border-color: var(--wj-ink);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--wj-ink);
+    outline-offset: 2px;
+  }
+
+  /* A video: a small play mark over its cover frame. */
+  &.is-video::after {
+    content: '';
+    position: absolute;
+    inset: 50% auto auto 50%;
+    width: 0;
+    height: 0;
+    border-block: 0.4rem solid transparent;
+    border-left: 0.65rem solid var(--wj-canvas);
+    transform: translate(-35%, -50%);
+    filter: drop-shadow(0 0 2px rgb(23 21 19 / 0.5));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .product-gallery__rail-thumb {
+    transition: none;
+  }
+}
